@@ -17,7 +17,6 @@ ${plazo(r)}<p>${r.descripcion}</p></li>`;
 // js/formulario.js manda lo escrito al correo de la red, si hay clave en contacto.mjs, o arma con
 // ello un correo. Sin JavaScript queda escondido y se ve en su lugar el párrafo `sin`.
 const c = t.cuentanos, k = c.campos, d = c.directo, directo = Boolean(contacto.clave);
-const correo = (atributo = '') => `<a ${atributo}href="mailto:${esc(contacto.correo)}">${esc(contacto.correo)}</a>`;
 const pista = (id) => (k[id].pista ? `<span class="campo__pista" id="${id}-pista">${k[id].pista}</span>` : '');
 const datos = (id) => `id="${id}" name="${id}" data-rotulo="${esc(k[id].nombre)}"${k[id].pista ? ` aria-describedby="${id}-pista"` : ''}`;
 const campo = (id, control) => `<div class="campo"><label for="${id}">${k[id].nombre}</label>${pista(id)}${control}</div>`;
@@ -35,9 +34,9 @@ const formulario = () => `<form class="formulario" data-formulario="${esc(JSON.s
     ${elegir('universidad', ' autocomplete="organization"')}
     ${elegir('carrera')}
     ${campo('interes', `<textarea ${datos('interes')} rows="4" required></textarea>`)}
-    <p>${directo ? `${d.aviso} ${correo()}.` : c.curriculum}</p>
+    <p>${(directo ? d : c).aviso}</p>
     ${directo ? `<input type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true" hidden>` : ''}<p class="botones"><button class="boton boton--lleno" type="submit"${directo ? ` data-enviando="${d.enviando}"` : ''}>${directo ? d.enviar : c.enviar.correo}</button></p>
-    <p class="formulario__listo" role="status">${directo ? `<span data-enviado hidden>${d.enviado} <strong data-suyo></strong>.</span>` : ''}<span data-listo hidden>${directo ? `${d.falla} ${correo('data-abrir ')}` : `${c.listo} ${esc(contacto.correo)}`}. <button class="mando__boton" type="button" data-copiar data-copiado="${c.copiado}">${c.enviar.copiar}</button></span></p>
+    <p class="formulario__listo" role="status">${directo ? `<span data-enviado hidden>${d.enviado} <strong data-suyo></strong>.</span>` : ''}<span data-listo hidden>${directo ? `${d.falla} <a data-abrir href="mailto:${esc(contacto.correo)}">${esc(contacto.correo)}</a>` : `${c.listo} ${esc(contacto.correo)}`}. <button class="mando__boton" type="button" data-copiar data-copiado="${c.copiado}">${c.enviar.copiar}</button></span></p>
   </form>`;
 
 export function render(ctx) {
