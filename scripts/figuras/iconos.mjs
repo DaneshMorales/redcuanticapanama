@@ -3,7 +3,7 @@
 //                       social.png (1200 × 630)                              el logo, el nombre y el mapa de puntos
 //   logo/               logo.svg, logo-sobre-azul.svg y logo-perfil.png      para afiches, presentaciones y redes; no se publica
 // El logo está en src/plantillas/graficos.mjs. Los PNG los fotografía Chrome (scripts/pdf/navegador.mjs).
-// Si cambia el logo, el nombre o el lema, hay que volver a hacerlos.
+// Si cambia el logo o el nombre, hay que volver a hacerlos.
 
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -23,13 +23,12 @@ guardar(LOGO, 'logo-sobre-azul.svg', suelto(logo(SOBRE_AZUL)));
 const letra = readFileSync(path.join(RAIZ, 'src/estatico/fuentes/alegreya-extrabold.woff2')).toString('base64');
 const hoja = (estilo, cuerpo) => `<!doctype html><meta charset="utf-8"><style>@font-face{font-family:A;src:url(data:font/woff2;base64,${letra})}html,body{margin:0}svg{display:block}${estilo}</style>${cuerpo}`;
 const social = hoja(`body{width:1200px;height:630px;background:#1547b0;color:#fff;font-family:A;position:relative;overflow:hidden}
-.logo{position:absolute;left:62px;top:52px;width:128px}
-p{position:absolute;left:212px;top:54px;margin:0;max-width:13.8em;font-size:31px;line-height:33px}
-h1{position:absolute;left:62px;top:146px;margin:0;font-size:67px;line-height:1;letter-spacing:-.012em;white-space:nowrap}
-.mapa{position:absolute;left:180px;top:238px;width:840px;overflow:visible}
+.logo{position:absolute;left:62px;top:60px;width:200px}
+p{position:absolute;left:298px;top:53px;margin:0;max-width:13.3em;font-size:64px;line-height:.98;letter-spacing:-.012em}
+.mapa{position:absolute;left:170px;top:226px;width:860px;overflow:visible}
 .malla--gruesa{display:none}.m-lineas,.m-puntos,.m-error,.m-arreglo{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .m-lineas{stroke:#5b82d8}.m-puntos{stroke:#fff}.m-error{stroke:#ff6f67}.m-arreglo{stroke:#a9c4ff}.m-luz{fill:#fff}`,
-`${logo(SOBRE_AZUL)}<p>${sitio.nombre}</p><h1>${sitio.lema}</h1>${mapaPuntos({ titulo: '', descripcion: '' })}`);
+`${logo(SOBRE_AZUL)}<p>${sitio.nombre}</p>${mapaPuntos({ titulo: '', descripcion: '' })}`);
 
 const chrome = await abrirNavegador();
 try {

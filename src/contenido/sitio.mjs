@@ -7,8 +7,9 @@ export const sitio = {
   // Idioma del nombre, si no es español (por ejemplo 'en'), para los lectores de pantalla.
   idiomaNombre: '',
 
-  // Frase que acompaña al nombre en el título de la portada y al compartir el enlace.
+  // Frase que acompaña al nombre en la pestaña del navegador, en la portada.
   lema: 'Investigación cuántica desde Panamá',
+  // Lo que se lee bajo el nombre al compartir el enlace y en los buscadores.
   descripcion:
     'Temas de tesis, orientación y convocatorias para estudiantes de física, matemática e ingeniería de Panamá que quieran investigar en computación e información cuántica.',
 

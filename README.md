@@ -105,7 +105,7 @@ Los colores significan lo mismo en todo el sitio: **azul, lo que funciona o lo q
 - Las de «Por carrera» están en `graficos-carreras.mjs`, y sus estilos en `css/carreras.css`. Lo que se mueve lo dibuja la misma escena que usa el navegador, detenida en un instante (`lienzo-svg.mjs`), así que la figura fija y la animada siempre dicen lo mismo.
 - `scripts/figuras/mapa.py` genera el mapa de Panamá a partir de World Data Bank II (dominio público).
 - `scripts/figuras/mundo.mjs` genera los países del mapa del mundo a partir de Natural Earth (dominio público), las regiones a las que se acerca y los nombres que se ven en cada una. Para agregar una región basta con ponerla en `VISTAS` y darle nombre en `textos-por-que.mjs`.
-- `scripts/figuras/iconos.mjs` (`npm run imagenes`) hace los iconos, `img/social.png`, que es la imagen que sale al compartir el enlace, y lo que hay en `logo/`. Si cambia el logo, el nombre o el lema, vuelve a correrlo.
+- `scripts/figuras/iconos.mjs` (`npm run imagenes`) hace los iconos, `img/social.png`, que es la imagen que sale al compartir el enlace, y lo que hay en `logo/`. Si cambia el logo o el nombre, vuelve a correrlo. El título y el texto que salen debajo de esa imagen son `nombre` y `descripcion`, de `sitio.mjs`; en las otras páginas, los de cada una.
 
 ## Animaciones
 
