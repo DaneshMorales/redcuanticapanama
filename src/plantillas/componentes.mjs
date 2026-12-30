@@ -5,9 +5,9 @@ import { navegacion } from '../contenido/sitio.mjs';
 import { contacto } from '../contenido/contacto.mjs';
 import { esc, enlace, unir } from './utilidades.mjs';
 
-// Los dos PDF, que hace scripts/pdf.mjs. Las páginas solo los enlazan si existen.
-export const GUIA = 'materiales/temas-de-investigacion.pdf', RESUMEN = 'materiales/resumen-red-panamena.pdf';
-// Se abren en el visor del navegador, en otra pestaña, para no perder la página.
+// El PDF de los temas, que hace scripts/pdf.mjs. La página solo lo enlaza si existe.
+export const GUIA = 'materiales/temas-de-investigacion.pdf';
+// Se abre en el visor del navegador, en otra pestaña, para no perder la página.
 export const botonPdf = (archivo, texto, ctx) => `<a class="boton" href="${ctx.raiz}${archivo}" type="application/pdf" target="_blank" rel="noopener">${texto}<span class="oculto"> (se abre en otra pestaña)</span></a>`;
 
 // --- En esta página ----------------------------------------------------------------

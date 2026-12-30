@@ -4,7 +4,7 @@ import { copyFile, mkdir, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { sitio, portada, navegacion, anteriores } from '../src/contenido/sitio.mjs';
-import { GUIA, RESUMEN } from '../src/plantillas/componentes.mjs';
+import { GUIA } from '../src/plantillas/componentes.mjs';
 import { esc } from '../src/plantillas/utilidades.mjs';
 
 const RAIZ = fileURLToPath(new URL('../', import.meta.url));
@@ -61,9 +61,10 @@ location.replace(nueva.href);
 
 const paginas = [
   ...[portada, ...navegacion].map(({ ruta }) => [`${ACTUAL}/${ruta}`, pagina(ruta)]),
+  [`${ACTUAL}/materiales/resumen-red-panamena.pdf/`, pagina('')], // el resumen en PDF ya no existe
   ...Object.entries(anteriores).map(([ruta, datos]) => [`${ANTERIOR}/${ruta}`, pagina(...datos)]),
 ];
-const archivos = [GUIA, RESUMEN, 'img/social.png'];
+const archivos = [GUIA, 'img/social.png'];
 for (const ruta of [...paginas.map(([ruta]) => ruta), ...archivos]) {
   if (!/^[a-z0-9-]+(?:\/[a-z0-9-]+(?:\.(?:pdf|png))?)*\/?$/.test(ruta)) throw new Error(`Ruta no válida: ${ruta}`);
 }
@@ -78,10 +79,10 @@ for (const [ruta, html] of paginas) {
   await mkdir(path.join(SALIDA, ruta), { recursive: true });
   await writeFile(path.join(SALIDA, ruta, 'index.html'), html);
 }
-// Los enlaces directos a los PDF deben seguir descargando PDF, incluso en un lector sin JavaScript.
+// El enlace directo al PDF de los temas debe seguir descargando el PDF, incluso en un lector sin JavaScript.
 for (const archivo of archivos) {
   const destino = path.join(SALIDA, ACTUAL, archivo);
   await mkdir(path.dirname(destino), { recursive: true });
   await copyFile(path.join(RAIZ, 'src/estatico', archivo), destino);
 }
-console.log(`redirects/: ${paginas.length} direcciones para ${base.href}, dos PDF y la imagen para compartir.`);
+console.log(`redirects/: ${paginas.length} direcciones para ${base.href}, el PDF y la imagen para compartir.`);

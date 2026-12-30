@@ -11,7 +11,7 @@ Cada página contesta una pregunta, y las pestañas van en el orden en que algui
 | `/` Inicio (la portada) | Qué es esto, por qué hace falta una red, adónde queremos llegar y quiénes somos |
 | `/por-que/` Por qué cuántica | Si vale la pena: para qué sirve, quién publica, quién pone dinero, qué puertas abre y por qué en Panamá |
 | `/oportunidades/` Oportunidades para estudiantes | En qué se puede trabajar: nueve temas de tesis por carrera, convocatorias con sus fechas e ideas fuera de la cuántica |
-| `/empezar/` Cómo empezar | Qué hacer ahora: un formulario para contarnos de ti y material gratuito |
+| `/empezar/` Cómo empezar | Qué hacer ahora: un formulario para contarnos de ti y material para estudiar |
 
 De `portada` y `navegacion`, en `sitio.mjs`, salen las cuatro pestañas, los enlaces de la portada, «En esta página», «Siguiente» y el mapa del pie. Para cambiar el orden o un nombre basta con cambiarlo ahí. Las pestañas se reparten solas todo el ancho; en teléfonos llevan el nombre corto.
 
@@ -24,10 +24,9 @@ Solo hace falta [Node.js](https://nodejs.org/) 18 o posterior. No hay nada que i
 ```sh
 npm run editar             # abre el sitio en http://localhost:4321 para cambiar los textos en la misma página
 npm run dev                # vista local en http://localhost:4321; se actualiza al guardar
-npm run check              # compila en dist/ y revisa enlaces internos, anclas, títulos, cifras y si los PDF están al día
+npm run check              # compila en dist/ y revisa enlaces internos, anclas, títulos, cifras y si el PDF está al día
 npm run check:externos     # además abre todos los enlaces externos (necesita internet)
-npm run pdf                # vuelve a hacer los dos PDF (usa el Chrome de esta computadora)
-npm run pdf -- imagenes    # además deja el resumen en imágenes para redes, en redes/
+npm run pdf                # vuelve a hacer el PDF de los temas (usa el Chrome de esta computadora)
 npm run imagenes           # vuelve a hacer los iconos, la imagen que sale al compartir el enlace y el logo suelto (también con Chrome)
 npm run vista              # arma en vista/ una copia para abrirla en Claude antes de publicar, también editable
 npm run publicar           # arma y revisa dist/ sin borradores ni editor
@@ -49,7 +48,7 @@ La manera más fácil es `npm run editar`:
 - Lo que está dentro de un dibujo, los botones, las fechas y las direcciones se cambian en el archivo. Al tocar un dibujo se le puede dejar una nota.
 - Una nota no cambia nada sola: queda en `cambios.json`, con `nota.` delante del lugar que comenta, hasta que alguien la atiende y la borra.
 - Una sección o un dibujo se pueden marcar para quitarlos, pero hay que hacerlo a mano en su plantilla, en `src/plantillas/paginas/`. Quedan en la lista hasta entonces.
-- Los PDF no cambian solos. Si cambias un texto que también sale en ellos, `npm run check` te avisa, y se vuelven a hacer con `npm run pdf`.
+- El PDF no cambia solo. Si cambias un texto que también sale en él, `npm run check` te avisa, y se vuelve a hacer con `npm run pdf`.
 
 Para no perder de vista las frases que falta decir con palabras propias, ponlas en `notas/por-revisar.json`, una lista de textos que no se sube. Si en vez del texto pones `[texto, por qué]`, ese porqué sale al tocarla. Al editar salen subrayadas con puntos hasta que se cambian.
 
@@ -69,9 +68,9 @@ Todo el texto está en `src/contenido/`. Admite HTML sencillo (`<em>`, `<strong>
 | Los temas de tesis por carrera, y las ideas fuera de la cuántica | `temas.mjs` |
 | Artículos, libros y cursos de los temas; se ven en la página y en el PDF | `referencias.mjs` |
 | Cómo empezar, con las preguntas del formulario | `textos-empezar.mjs` |
-| Convocatorias, material gratuito y colegio | `recursos.mjs` |
+| Convocatorias, material para estudiar y colegio | `recursos.mjs` |
 | Estudiantes e investigadores de la red, con su correo | `integrantes.mjs` |
-| Los dos PDF | `pdf-resumen.mjs`, `pdf-temas.mjs` |
+| El PDF de los temas | `pdf-temas.mjs` |
 | Artículos sobre cuántica por año y por país | `publicaciones.mjs`; lo escribe un programa, no se edita a mano |
 | Por carrera (borrador) y sus citas | `textos-carreras.mjs`, `citas.mjs` |
 | Estilos | `src/estatico/css/estilos.css` (colores y letra al principio) |
@@ -97,11 +96,11 @@ En el mapa cada país se pinta según sus artículos: mientras más oscuro, más
 
 ## Figuras
 
-Los colores significan lo mismo en todo el sitio: **azul, lo que funciona o lo que ya hay; rojo, el error o el cambio**. No los uses para otra cosa. Las únicas excepciones son el logo y la bandera.
+Los colores significan lo mismo en todo el sitio: **azul, lo que funciona o lo que ya hay; rojo, el error o el cambio**. No los uses para otra cosa. La única excepción es el logo.
 
-- `src/plantillas/graficos.mjs` dibuja las figuras fijas, en SVG. Son las que se ven sin JavaScript, en papel y en los PDF. Ahí están también el logo y la bandera.
-- **El logo** es el istmo dentro de un «ket», |Panamá⟩, que es como se escribe un estado cuántico. Va en la cabecera, los iconos, la imagen para compartir y los PDF. En `logo/` está suelto, para afiches y redes: `logo.svg`, `logo-sobre-azul.svg` y `logo-perfil.png`.
-- **La bandera** es un símbolo patrio: no se modifica ni se usa como parte del logo. Sale tal cual, solo en la primera hoja del PDF de resumen.
+- `src/plantillas/graficos.mjs` dibuja las figuras fijas, en SVG. Son las que se ven sin JavaScript, en papel y en el PDF. Ahí está también el logo.
+- **El logo** es el istmo dentro de un «ket», |Panamá⟩, que es como se escribe un estado cuántico. Va en la cabecera, los iconos, la imagen para compartir y el PDF. En `logo/` está suelto, para afiches y redes: `logo.svg`, `logo-sobre-azul.svg` y `logo-perfil.png`.
+- **La bandera** es un símbolo patrio: no se modifica ni se usa como parte del logo. Hoy no sale en el sitio ni en el PDF.
 - Las de «Por carrera» están en `graficos-carreras.mjs`, y sus estilos en `css/carreras.css`. Lo que se mueve lo dibuja la misma escena que usa el navegador, detenida en un instante (`lienzo-svg.mjs`), así que la figura fija y la animada siempre dicen lo mismo.
 - `scripts/figuras/mapa.py` genera el mapa de Panamá a partir de World Data Bank II (dominio público).
 - `scripts/figuras/mundo.mjs` genera los países del mapa del mundo a partir de Natural Earth (dominio público), las regiones a las que se acerca y los nombres que se ven en cada una. Para agregar una región basta con ponerla en `VISTAS` y darle nombre en `textos-por-que.mjs`.
@@ -125,27 +124,26 @@ Cada una tiene su archivo en `src/estatico/js/`. Una página carga solo las suya
 | `qubit.js` | El qubit como vector | cómo empezar |
 | `cuadrado.js`, `rosca.js`, `potencias.js`, `transmon.js`, `iones.js`, `atomos.js`, `fotones.js`, `rmn.js`, `nevera.js` | Las de cada materia y las cinco computadoras cuánticas | por carrera (borrador) |
 
-- `lienzo.js` es la base de las figuras: solo dibujan mientras están en pantalla, y todas tienen un botón para pausarlas, menos el mapa de Panamá y el código tórico, que van solos a propósito. El grosor de los puntos y las líneas del mapa está en `GROSOR`, al principio de `correccion.js`: lo usan la animación, la figura fija, el PDF de resumen y la imagen para compartir. `nube.js` es lo que comparten las de «Por carrera».
+- `lienzo.js` es la base de las figuras: solo dibujan mientras están en pantalla, y todas tienen un botón para pausarlas, menos el mapa de Panamá y el código tórico, que van solos a propósito. El grosor de los puntos y las líneas del mapa está en `GROSOR`, al principio de `correccion.js`: lo usan la animación, la figura fija y la imagen para compartir. `nube.js` es lo que comparten las de «Por carrera».
 - Las cuentas son de verdad. Los archivos que terminan en `-fisica.js` las hacen, y los usan tanto la animación como la figura fija.
 - Si alguien pidió «menos movimiento» en su teléfono o computadora, no se mueve nada hasta que pulsa «Animar» o «Repetir», o toca el mapa de Panamá.
 - Los títulos grandes (`h1`, `h2`) se quedan quietos a propósito.
 - Sin JavaScript y al imprimir, todo se ve completo y quieto, con las tres carreras seguidas. Los estilos están en `estilos.css`, en «Movimiento» y en `@media print`.
 - No agregues `scroll-behavior: smooth`: en Chrome rompe los saltos a las fuentes y a los temas.
 
-## Los dos PDF
+## El PDF de los temas
 
-Se hacen con `npm run pdf` y quedan en `src/estatico/materiales/`. Hace falta Chrome, Edge, Brave o Chromium; si no lo encuentra, dile dónde está con `CHROME=/ruta/al/programa npm run pdf`.
+Se hace con `npm run pdf` y queda en `src/estatico/materiales/`. Hace falta Chrome, Edge, Brave o Chromium; si no lo encuentra, dile dónde está con `CHROME=/ruta/al/programa npm run pdf`.
 
-- **`resumen-red-panamena.pdf`**, cuatro hojas verticales para compartir por WhatsApp y redes. Los textos están en `pdf-resumen.mjs`; el título, los temas y el contacto salen de los archivos de la web. Con `npm run pdf -- imagenes` quedan además cuatro imágenes de 1080 × 1350 en `redes/`, listas para Instagram.
-- **`temas-de-investigacion.pdf`**, cuatro hojas para quien va a escoger un tema: la portada, con las materias que ayudan en cada uno, y una por carrera. No repite la página: de cada tema trae dos frases o su pregunta, los nombres técnicos con que se busca, que también le sirven a un profesor para reconocerlo, y sus referencias. No desglosa los proyectos. Cada título abre su tema en la página. Los textos están en `pdf-temas.mjs`.
+`temas-de-investigacion.pdf` son cuatro hojas para quien va a escoger un tema: la portada, con las materias que ayudan en cada uno, y una por carrera. No repite la página: de cada tema trae dos frases o su pregunta, los nombres técnicos con que se busca, que también le sirven a un profesor para reconocerlo, y sus referencias. No desglosa los proyectos. Cada título abre su tema en la página. Los textos están en `pdf-temas.mjs`.
 
-En la página, sus botones los abren en el visor del navegador, en otra pestaña (`botonPdf`, en `componentes.mjs`).
+En la página, su botón lo abre en el visor del navegador, en otra pestaña (`botonPdf`, en `componentes.mjs`).
 
-Si un texto no cabe en su hoja, el programa dice en cuál y cuánto sobra. El código QR lo dibuja `scripts/pdf/qr.mjs` y lleva a la portada: si cambia la dirección del sitio, vuelve a hacer los PDF.
+Si un texto no cabe en su hoja, el programa dice en cuál y cuánto sobra. El código QR lo dibuja `scripts/pdf/qr.mjs` y lleva a la portada: si cambia la dirección del sitio, vuelve a hacer el PDF.
 
 ## Publicar
 
-El sitio se publica en [cuanticapanama.com](https://cuanticapanama.com/). Edita `src/` y ejecuta `npm test` antes de subir un cambio. Si cambió el contenido de los PDF o la dirección del sitio, ejecuta `npm run pdf` e incluye ambos PDF y `scripts/pdf/hechos.json` en el commit.
+El sitio se publica en [cuanticapanama.com](https://cuanticapanama.com/). Edita `src/` y ejecuta `npm test` antes de subir un cambio. Si cambió el contenido del PDF o la dirección del sitio, ejecuta `npm run pdf` e incluye el PDF y `scripts/pdf/hechos.json` en el commit.
 
 GitHub Actions comprueba cada solicitud de cambios y cada actualización de `main`. Con GitHub Pages configurado, publica solo `dist/` desde `main`. También puedes iniciar el flujo **Sitio de la red** desde Actions. La vista local incluye borradores que se excluyen de la publicación.
 
@@ -155,7 +153,7 @@ Para mantener la verificación de Google Search Console, conserva `src/estatico/
 
 ### Direcciones anteriores
 
-`npm run redirecciones` arma dos carpetas en `redirects/` con los enlaces de la web personal de Danesh. Solo se copian allí cuando el dominio nuevo ya funciona por HTTPS. Cada enlace conserva su página y su sección. También se mantienen las descargas directas de ambos PDF. Si cambias esos documentos o mueves una sección, actualiza las copias y los enlaces correspondientes en la web personal. Ningún comando de este proyecto modifica otro repositorio.
+`npm run redirecciones` arma dos carpetas en `redirects/` con los enlaces de la web personal de Danesh. Solo se copian allí cuando el dominio nuevo ya funciona por HTTPS. Cada enlace conserva su página y su sección. También se mantiene la descarga directa del PDF de los temas; el resumen en PDF ya no existe y su enlace lleva a la portada. Si cambias ese documento o mueves una sección, actualiza las copias y los enlaces correspondientes en la web personal. Ningún comando de este proyecto modifica otro repositorio.
 
 ## Notas privadas
 
@@ -166,11 +164,11 @@ Para mantener la verificación de Google Search Console, conserva `src/estatico/
 - Ninguna universidad ni institución participa todavía. Hasta que alguna lo confirme por escrito, no digas que hay convenio, alianza, aval o afiliación, y no pongas sus logotipos.
 - El asesor de la tesis es siempre un profesor de la universidad del estudiante. Ustedes acompañan como asesores externos, y solo con su aprobación.
 - Fuera de la cuántica no supervisan: son ideas que pueden apoyar. Está dicho en «Oportunidades para estudiantes».
-- Ni la página ni los PDF explican qué pide cada universidad en una tesis, ni desglosan los proyectos: eso se conversa con cada estudiante y su profesor asesor. Solo se dice que la tesis puede ser una síntesis si la facultad lo acepta, porque no todas la aceptan.
+- Ni la página ni el PDF explican qué pide cada universidad en una tesis, ni desglosan los proyectos: eso se conversa con cada estudiante y su profesor asesor. Solo se dice que la tesis puede ser una síntesis si la facultad lo acepta, porque no todas la aceptan.
 - Cada cifra tiene su fuente. Si agregas una, agrega también de dónde sale.
 - Se dice «computadora cuántica», no «máquina».
 - Si nombras el trabajo de una persona, avísale antes. En el pie va solo el correo de la red, a propósito; los de Danesh y Marc están en la portada, en la lista de integrantes.
 
 ## Letra
 
-[Alegreya y Alegreya Sans](https://www.huertatipografica.com/), de Juan Pablo del Peral (Huerta Tipográfica, Argentina), bajo la SIL Open Font License. Están en `src/estatico/fuentes/` con su licencia. En `scripts/pdf/letras/` están las mismas con otro formato de contornos, para que en los PDF se vean nítidas.
+[Alegreya y Alegreya Sans](https://www.huertatipografica.com/), de Juan Pablo del Peral (Huerta Tipográfica, Argentina), bajo la SIL Open Font License. Están en `src/estatico/fuentes/` con su licencia. En `scripts/pdf/letras/` están las mismas con otro formato de contornos, para que en el PDF se vean nítidas.

@@ -1,5 +1,5 @@
-// Las hojas de los dos PDF, en HTML. Los textos están en src/contenido/pdf-resumen.mjs y pdf-temas.mjs; los títulos
-// de los temas, en temas.mjs. scripts/pdf.mjs las pasa por Chrome.
+// Las hojas del PDF de los temas, en HTML. Los textos están en src/contenido/pdf-temas.mjs; los títulos de los temas,
+// en temas.mjs. scripts/pdf.mjs las pasa por Chrome.
 
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -10,12 +10,10 @@ import { contacto } from '../../src/contenido/contacto.mjs';
 import { grupos, temas } from '../../src/contenido/temas.mjs';
 import { referencias } from '../../src/contenido/referencias.mjs';
 import { cursos } from '../../src/contenido/recursos.mjs';
-import { textosInicio } from '../../src/contenido/textos-inicio.mjs';
 import { textosOportunidades } from '../../src/contenido/textos-oportunidades.mjs';
-import { pdfResumen as r } from '../../src/contenido/pdf-resumen.mjs';
 import { pdfTemas as g } from '../../src/contenido/pdf-temas.mjs';
-import { GUIA, RESUMEN } from '../../src/plantillas/componentes.mjs';
-import { logo, SOBRE_AZUL, bandera, mapaPuntos, circuitoRepeticion, dosEsferas, toro } from '../../src/plantillas/graficos.mjs';
+import { GUIA } from '../../src/plantillas/componentes.mjs';
+import { logo, circuitoRepeticion, dosEsferas, toro } from '../../src/plantillas/graficos.mjs';
 import { esc } from '../../src/plantillas/utilidades.mjs';
 import { qrSVG } from './qr.mjs';
 
@@ -30,7 +28,7 @@ const letra = (familia, archivo, peso, estilo = 'normal') => `@font-face{font-fa
 const letras = [['Alegreya', 'alegreya-regular', 400], ['Alegreya', 'alegreya-italic', 400, 'italic'], ['Alegreya', 'alegreya-extrabold', 800],
   ['Alegreya Sans', 'alegreyasans-regular', 400], ['Alegreya Sans', 'alegreyasans-italic', 400, 'italic'], ['Alegreya Sans', 'alegreyasans-medium', 500], ['Alegreya Sans', 'alegreyasans-bold', 700]].map((l) => letra(...l)).join('\n');
 
-// Lo que comparten los dos: colores, letras y dibujos, iguales que en la página
+// Colores, letras y dibujos, iguales que en la página
 const COMUN = `:root{--azul:#1547b0;--hondo:#0d3183;--rojo:#d0202c;--tinta:#15181f;--gris:#4b515e;--linea:#d6dbe4;--serif:Alegreya,Georgia,serif;--sans:"Alegreya Sans",sans-serif}
 *{box-sizing:border-box;margin:0;font-variant-numeric:lining-nums!important}
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -43,56 +41,14 @@ p,li,td{text-wrap:pretty}
 .hoja:last-child{break-after:auto}
 svg{display:block}
 .m-lineas,.m-puntos,.m-error,.m-arreglo{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.m-lineas{stroke:#c4d1ee}.m-puntos{stroke:var(--azul)}.m-error{stroke:var(--rojo)}.m-arreglo{stroke:var(--azul)}.m-luz{fill:var(--hondo)}
-.malla--gruesa{display:none}`;
+.m-lineas{stroke:#c4d1ee}.m-puntos{stroke:var(--azul)}.m-error{stroke:var(--rojo)}.m-arreglo{stroke:var(--azul)}.m-luz{fill:var(--hondo)}`;
 
 const documento = (titulo, estilo, hojas) => `<!doctype html><html lang="es-PA"><head><meta charset="utf-8"><title>${esc(titulo)}</title><style>\n${letras}\n${COMUN}\n${estilo}</style></head><body>${hojas.join('\n')}</body></html>`;
 
-const marca = (colores) => `<p class="marca">${logo(colores)}<span>${esc(sitio.nombre)}</span></p>`;
+const marca = () => `<p class="marca">${logo()}<span>${esc(sitio.nombre)}</span></p>`;
 const vias = () => [[contacto.rotulo, a(`mailto:${contacto.correo}`, contacto.correo)], ['Página', a(DIRECCION, CORTA)]];
 
-// --- El resumen: cuatro hojas de 8 × 10 pulgadas, la forma que mejor se ve en un teléfono y que admiten las redes --------
-const resumen = () => documento(r.titulo, `@page{size:8in 10in;margin:0}
-.hoja{width:768px;height:960px;padding:58px 60px;font-size:29px;line-height:1.32}
-.azul{background:var(--azul);color:#fff}.azul a{color:#fff}
-.marca{display:flex;align-items:center;gap:22px;font-weight:800;font-size:29px;line-height:1.12}
-.marca .logo{flex:none;width:122px;height:auto}
-.marca span{max-width:13.8em}
-h1{font-size:78px;line-height:1;margin-top:64px}
-h2{font-size:66px}
-.alpie{margin-top:auto;display:flex;align-items:center;gap:26px}
-.alpie .bandera{flex:none;width:108px;height:72px}
-.para{font:500 31px/1.3 var(--sans)}
-.direccion{font:700 25px/1.3 var(--sans);margin-top:8px}
-.portada .mapa{width:716px;margin:46px 0 0 -34px;overflow:visible}
-.portada .m-lineas{stroke:#5b82d8}.portada .m-puntos{stroke:#fff}.portada .m-error{stroke:#ff6f67}.portada .m-arreglo{stroke:#a9c4ff}.portada .m-luz{fill:#fff}
-.datos{margin-top:64px;display:grid;gap:62px}
-.datos li{display:grid;grid-template-columns:206px 1fr;gap:28px;align-items:start;font-size:32px}
-.datos b{font-size:100px;line-height:.86;color:var(--azul);letter-spacing:-.03em;font-weight:800}
-.cierre{margin-top:auto;padding-top:30px;border-top:2px solid var(--linea);font-weight:800;font-size:35px;line-height:1.2;text-wrap:balance}
-.fuentes{font:400 18px/1.3 var(--sans);color:var(--gris);margin-top:16px}
-.texto{margin-top:18px}
-.carreras{margin-top:28px;display:grid;gap:22px}
-.carreras h3{font:700 25px/1.2 var(--sans);letter-spacing:0;color:var(--azul)}
-.carreras li{font-weight:800;font-size:28.5px;line-height:1.14;margin-top:7px;letter-spacing:-.008em}
-.ademas{margin-top:auto;padding-top:22px;border-top:2px solid var(--linea);font:400 25px/1.32 var(--sans);color:var(--gris)}
-.pasos{margin-top:32px;display:grid;gap:20px;counter-reset:p}
-.pasos li{display:grid;grid-template-columns:58px 1fr;counter-increment:p}
-.pasos li::before{content:counter(p);font-weight:800;font-size:52px;line-height:.86}
-.meta{margin-top:28px;padding-top:24px;border-top:2px solid #6d8fda}
-.contacto{margin-top:auto;display:grid;grid-template-columns:1fr 160px;gap:30px;align-items:end}
-.contacto dt{font:400 22px/1.2 var(--sans);color:#d3def7}
-.contacto dd{font:700 34px/1.2 var(--sans);margin-bottom:15px}
-.contacto dd:last-child{margin-bottom:0}
-.qr{width:160px;height:160px}
-.aval{font:400 17px/1.35 var(--sans);color:#d3def7;margin-top:24px}`, [
-  `<section class="hoja azul portada">${marca(SOBRE_AZUL)}<h1>${textosInicio.titulo}</h1>${mapaPuntos({ titulo: textosInicio.correccion.titulo, descripcion: 'Mapa de Panamá hecho con puntos.' })}<div class="alpie">${bandera()}<div><p class="para">${r.para}</p><p class="direccion">${a(DIRECCION, CORTA)}</p></div></div></section>`,
-  `<section class="hoja"><h2>${r.porque.titulo}</h2><ul class="datos">${r.porque.datos.map((d) => `<li><b>${d.cifra}</b><p>${d.texto}</p></li>`).join('')}</ul><p class="cierre">${r.porque.cierre}</p><p class="fuentes">${r.porque.fuentes}</p></section>`,
-  `<section class="hoja"><h2>${r.temas.titulo}</h2><p class="texto">${r.temas.texto}</p><div class="carreras">${grupos.map((k) => `<div><h3>${k.nombre}</h3><ul>${temas.filter((x) => x.grupo === k.clave).map((x) => `<li>${x.titulo}</li>`).join('')}</ul></div>`).join('')}</div><p class="ademas">${r.temas.ademas}</p></section>`,
-  `<section class="hoja azul"><h2>${r.empezar.titulo}</h2><ol class="pasos">${r.empezar.pasos.map((p) => `<li><p>${p}</p></li>`).join('')}</ol><p class="meta">${r.empezar.meta}</p><div class="contacto"><dl>${vias().map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>${a(DIRECCION, qrSVG(DIRECCION))}</div><p class="aval">${contacto.pie.join(' ')} ${mes}.</p></section>`,
-]);
-
-// --- La guía de temas: la portada y una hoja por carrera, de tamaño carta --------------------------------------------------------------------
+// --- La portada y una hoja por carrera, de tamaño carta --------------------------------------------------------------------
 const delTema = (x) => {
   if (!g.temas[x.slug]) throw new Error(`pdf-temas.mjs: falta el tema «${x.slug}».`);
   return g.temas[x.slug];
@@ -185,8 +141,7 @@ article li + li{margin-top:3px}
 };
 
 export const documentos = {
-  resumen: { archivo: RESUMEN, paginas: 4, ancho: 768, alto: 960, html: resumen },
-  temas: { archivo: GUIA, paginas: 4, ancho: 816, alto: 1056, html: guia },
+  temas: { archivo: GUIA, paginas: 4, html: guia },
 };
-// Una huella de lo que dice cada PDF, para avisar cuando un texto cambió y el PDF no (npm run check)
+// Una huella de lo que dice el PDF, para avisar cuando un texto cambió y el PDF no (npm run check)
 export const huella = (clave) => createHash('sha256').update(documentos[clave].html().replace(letras, '')).digest('hex').slice(0, 16);

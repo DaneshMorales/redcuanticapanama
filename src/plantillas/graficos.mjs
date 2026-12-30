@@ -286,8 +286,3 @@ export const logo = ({ ket = '#1547b0', istmo = '#d0202c' } = {}) => `<svg class
 // El mismo, más apretado y en un cuadrado blanco, para los iconos. `aire` es el margen; `redondo`, el de las esquinas.
 export const logoCuadrado = ({ aire = 0, redondo = 0 } = {}) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-aire} ${-aire} ${64 + 2 * aire} ${64 + 2 * aire}"><rect x="${-aire}" y="${-aire}" width="${64 + 2 * aire}" height="${64 + 2 * aire}" rx="${redondo}" fill="#fff"/>`
   + `${partesLogo('#1547b0', '#d0202c', 'M7 11V53M47 11L58 32L47 53', ' transform="translate(5.2 11.9) scale(.6 .82)"')}</svg>`;
-
-// --- La bandera de Panamá -----------------------------------------------------------------
-// Con las proporciones y los colores de Wikipedia. Es un símbolo patrio: no se le cambia ni se le añade nada.
-export const bandera = () => '<svg class="bandera" viewBox="0 0 36 24" aria-hidden="true"><path fill="#fff" d="M0 0h36v24H0z"/><path fill="#da121a" d="M18 0h18v12H18z"/><path fill="#072357" d="M0 12h18v12H0z"/>'
-  + '<path fill="#072357" d="M9.00 3.00L9.67 5.07L11.85 5.07L10.09 6.35L10.76 8.43L9.00 7.15L7.24 8.43L7.91 6.35L6.15 5.07L8.33 5.07z"/><path fill="#da121a" d="M27.00 15.00L27.67 17.07L29.85 17.07L28.09 18.35L28.76 20.43L27.00 19.15L25.24 20.43L25.91 18.35L24.15 17.07L26.33 17.07z"/></svg>';

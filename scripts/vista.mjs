@@ -29,7 +29,7 @@ const destino = (desde, ref) => {
   if (/^(?:#|https?:|mailto:|data:)/.test(ref)) return ref;
   const [ruta, ancla] = ref.split('#'), lugar = path.posix.join('/', desde, ruta).slice(1), cola = ancla === undefined ? '' : `#${ancla}`;
   if (lugar in PAGINAS) return PAGINAS[lugar] + cola;
-  if (lugar.endsWith('.pdf')) return PUBLICO + lugar; // los PDF ya están en el sitio publicado
+  if (lugar.endsWith('.pdf')) return PUBLICO + lugar; // el PDF ya está en el sitio publicado
   if (!existsSync(path.join(origen, lugar))) throw new Error(`No existe ${lugar} (en ${desde || 'la portada'}: ${ref})`);
   usados.add(lugar);
   return lugar;

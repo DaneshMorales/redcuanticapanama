@@ -56,8 +56,12 @@ test('Una sección desconocida o mal codificada no puede cambiar el dominio ni d
   }
 });
 
-test('Las descargas y la imagen compartida coinciden con los archivos de la red', () => {
-  for (const ruta of ['materiales/resumen-red-panamena.pdf', 'materiales/temas-de-investigacion.pdf', 'img/social.png']) {
+test('El resumen en PDF, que ya no existe, lleva a la portada', () => {
+  comprobar(pagina(actual + 'materiales/resumen-red-panamena.pdf/'), '');
+});
+
+test('La descarga y la imagen compartida coinciden con los archivos de la red', () => {
+  for (const ruta of ['materiales/temas-de-investigacion.pdf', 'img/social.png']) {
     assert.deepEqual(leer('redirects/' + actual + ruta), leer('src/estatico/' + ruta));
   }
 });

@@ -1,7 +1,7 @@
 // Comprueba el sitio compilado en dist/. Uso:
 //   node scripts/check.mjs              enlaces internos, anclas y metadatos
 //   node scripts/check.mjs --externos   además, comprueba los enlaces externos
-// Con PUBLICAR=1 también se exigen los dos PDF al día.
+// Con PUBLICAR=1 también se exige el PDF al día.
 
 import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';

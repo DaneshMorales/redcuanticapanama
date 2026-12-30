@@ -8,7 +8,6 @@ export const contacto = {
 
   pasar: 'Compartir por WhatsApp',
   compartir: 'Temas de tesis y oportunidades en computación e información cuántica para estudiantes de Panamá:',
-  resumen: 'Resumen en PDF',
 
   pie: ['Iniciativa independiente. Las universidades e instituciones que se nombran aquí no la patrocinan ni la avalan.'],
 };

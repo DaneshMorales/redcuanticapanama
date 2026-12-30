@@ -54,7 +54,7 @@ export const navegacion = [
   {
     ruta: 'empezar/', texto: 'Cómo empezar', corto: 'Empezar',
     resumen: 'Cuéntanos de ti en un formulario corto y empieza a estudiar con material gratuito.',
-    partes: [['cuentanos', 'Cuéntanos de ti'], ['recursos', 'Material gratuito'], ['colegio', 'Si estás en el colegio']],
+    partes: [['cuentanos', 'Cuéntanos de ti'], ['recursos', 'Material para estudiar'], ['colegio', 'Si estás en el colegio']],
   },
 ];
 

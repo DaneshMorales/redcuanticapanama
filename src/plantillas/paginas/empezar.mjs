@@ -1,4 +1,4 @@
-// /empezar/ — cómo empezar: el formulario para contarnos de ti, material gratuito y el colegio (trato de tú).
+// /empezar/ — cómo empezar: el formulario para contarnos de ti, material para estudiar y el colegio (trato de tú).
 
 import { textosEmpezar as t } from '../../contenido/textos-empezar.mjs';
 import { cursos, lecturas, colegio } from '../../contenido/recursos.mjs';
