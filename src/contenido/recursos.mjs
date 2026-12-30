@@ -184,8 +184,9 @@ export const colegio = [
   },
   {
     nombre: 'Olimpiada Panameña de Física',
-    url: 'http://www.onfpanama.org/',
-    descripcion: 'Una competencia nacional para estudiantes de décimo a duodécimo grado. En su página están el temario y las pruebas de otros años.',
+    // Su página, onfpanama.org, tenía páginas de casinos en diciembre de 2026. Antes de enlazarla, revisa que esté limpia.
+    url: 'https://www.instagram.com/onf_panama/',
+    descripcion: 'Una competencia nacional para estudiantes de décimo a duodécimo grado. En su Instagram anuncian las rondas.',
   },
   {
     nombre: 'FUNDAPROMAT',
