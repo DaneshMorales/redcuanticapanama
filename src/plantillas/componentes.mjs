@@ -7,6 +7,8 @@ import { esc, enlace, unir } from './utilidades.mjs';
 
 // Los dos PDF, que hace scripts/pdf.mjs. Las páginas solo los enlazan si existen.
 export const GUIA = 'materiales/temas-de-investigacion.pdf', RESUMEN = 'materiales/resumen-red-panamena.pdf';
+// Se abren en el visor del navegador, en otra pestaña, para no perder la página.
+export const botonPdf = (archivo, texto, ctx) => `<a class="boton" href="${ctx.raiz}${archivo}" type="application/pdf" target="_blank" rel="noopener">${texto}<span class="oculto"> (se abre en otra pestaña)</span></a>`;
 
 // --- En esta página ----------------------------------------------------------------
 // Las partes de cada página se escriben en sitio.mjs. Al final va el contacto, que está al pie de todas.
@@ -31,7 +33,6 @@ export const plazo = (o) => {
 export const botonPausa = () => '<button class="mando__boton" type="button" data-pausa="Pausar" data-seguir="Animar" hidden>Pausar</button>';
 // Para las que terminan solas: detiene, sigue o vuelve a empezar.
 export const botonRepetir = () => '<button class="mando__boton" type="button" data-pausa="Pausar" data-seguir="Seguir" data-otra="Repetir" hidden>Pausar</button>';
-export const botonProvocar = (texto) => `<button class="mando__boton" type="button" data-provocar hidden>${texto}</button>`;
 
 // --- Referencia bibliográfica de un tema --------------------------------------------
 export function referencia(clave) {
