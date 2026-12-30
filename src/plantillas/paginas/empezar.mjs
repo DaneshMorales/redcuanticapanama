@@ -14,9 +14,10 @@ const recurso = (r) => `<li><h3>${enlace(r.url, r.lang ? `<span lang="${r.lang}"
 ${plazo(r)}<p>${r.descripcion}</p></li>`;
 
 // --- El formulario -------------------------------------------------------------------------
-// No manda nada por su cuenta: js/formulario.js arma con él un correo. Sin JavaScript queda
-// escondido y se ve en su lugar el párrafo `sin`.
-const c = t.cuentanos, k = c.campos;
+// js/formulario.js manda lo escrito al correo de la red, si hay clave en contacto.mjs, o arma con
+// ello un correo. Sin JavaScript queda escondido y se ve en su lugar el párrafo `sin`.
+const c = t.cuentanos, k = c.campos, d = c.directo, directo = Boolean(contacto.clave);
+const correo = (atributo = '') => `<a ${atributo}href="mailto:${esc(contacto.correo)}">${esc(contacto.correo)}</a>`;
 const pista = (id) => (k[id].pista ? `<span class="campo__pista" id="${id}-pista">${k[id].pista}</span>` : '');
 const datos = (id) => `id="${id}" name="${id}" data-rotulo="${esc(k[id].nombre)}"${k[id].pista ? ` aria-describedby="${id}-pista"` : ''}`;
 const campo = (id, control) => `<div class="campo"><label for="${id}">${k[id].nombre}</label>${pista(id)}${control}</div>`;
@@ -28,14 +29,15 @@ const elegir = (id, ayuda = '') => {
     <div class="campo" hidden><label for="${id}-otra">${cual}</label><input id="${id}-otra" name="${id}-otra" type="text" ${rotulo}${ayuda} required disabled></div></fieldset>`;
 };
 
-const formulario = () => `<form class="formulario" data-formulario="${esc(JSON.stringify({ correo: contacto.correo, asunto: contacto.asunto, saludo: c.saludo }))}" hidden>
-    ${campo('nombre', `<input ${datos('nombre')} type="text" autocomplete="name" required>`)}
+const formulario = () => `<form class="formulario" data-formulario="${esc(JSON.stringify({ correo: contacto.correo, asunto: contacto.asunto, saludo: c.saludo, clave: contacto.clave || undefined }))}" hidden>
+    ${campo('nombre', `<input ${datos('nombre')} type="text" autocomplete="name" required>`)}${directo ? `
+    ${campo('email', `<input ${datos('email')} type="email" autocomplete="email" required>`)}` : ''}
     ${elegir('universidad', ' autocomplete="organization"')}
     ${elegir('carrera')}
     ${campo('interes', `<textarea ${datos('interes')} rows="4" required></textarea>`)}
-    <p>${c.curriculum}</p>
-    <p class="botones"><button class="boton boton--lleno" type="submit">${c.enviar.correo}</button></p>
-    <p class="formulario__listo" role="status" data-listo hidden>${c.listo} ${esc(contacto.correo)}. <button class="mando__boton" type="button" data-copiar data-copiado="${c.copiado}">${c.enviar.copiar}</button></p>
+    <p>${directo ? `${d.aviso} ${correo()}.` : c.curriculum}</p>
+    ${directo ? `<input type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true" hidden>` : ''}<p class="botones"><button class="boton boton--lleno" type="submit"${directo ? ` data-enviando="${d.enviando}"` : ''}>${directo ? d.enviar : c.enviar.correo}</button></p>
+    <p class="formulario__listo" role="status">${directo ? `<span data-enviado hidden>${d.enviado} <strong data-suyo></strong>.</span>` : ''}<span data-listo hidden>${directo ? `${d.falla} ${correo('data-abrir ')}` : `${c.listo} ${esc(contacto.correo)}`}. <button class="mando__boton" type="button" data-copiar data-copiado="${c.copiado}">${c.enviar.copiar}</button></span></p>
   </form>`;
 
 export function render(ctx) {

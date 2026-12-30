@@ -17,10 +17,20 @@ export const textosEmpezar = {
     // Lo que lleva `opciones` se contesta eligiendo una; con `otra` sale una casilla para escribir `cual`.
     campos: {
       nombre: { nombre: 'Nombre completo' },
+      email: { nombre: 'Correo electrónico' }, // solo se pide con el envío directo
       universidad: { nombre: 'Universidad donde estudias o estudiaste', opciones: ['Universidad de Panamá', 'Universidad Tecnológica de Panamá'], otra: 'Otra', cual: '¿Cuál?' },
       carrera: { nombre: 'Carrera', opciones: ['Física', 'Matemática', 'Ingeniería'], otra: 'Otra', cual: '¿Cuál?' },
       interes: { nombre: '¿Qué te interesa?', pista: 'Un tema de tesis, una materia que te gustó o una pregunta.' },
     },
+    // El envío directo, que se enciende con `clave` en contacto.mjs
+    directo: {
+      aviso: 'Tu mensaje nos llega por Web3Forms, que guarda una copia. Si quieres, manda también tu currículum en PDF a', // sigue el correo de la red
+      enviar: 'Enviar',
+      enviando: 'Enviando…',
+      enviado: 'Enviado. Te vamos a responder a', // sigue el correo de la persona
+      falla: 'No se pudo enviar. Mándalo desde tu correo a', // sigue el correo de la red, con el mensaje ya escrito
+    },
+    // Sin él, el botón abre el correo de la persona
     curriculum: 'Al enviar se abre tu correo con el mensaje listo. Si quieres, adjunta tu currículum en PDF antes de mandarlo.',
     enviar: { correo: 'Enviar por correo', copiar: 'Copiar el mensaje' },
     listo: '¿No se abrió? Copia el mensaje y mándalo a',

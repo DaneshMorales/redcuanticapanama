@@ -77,7 +77,7 @@ Todo el texto está en `src/contenido/`. Admite HTML sencillo (`<em>`, `<strong>
 
 - **Integrantes.** Para sumar a alguien, copia un bloque de `integrantes.mjs` y cambia los datos. Pídele permiso antes.
 - **«Escríbenos».** Donde se invita a escribir, la palabra enlaza a `#contacto`, que está al pie de todas las páginas.
-- **Formulario.** No manda ni guarda nada: arma un mensaje y abre el correo de quien lo llena. Las preguntas están en `campos`, en `textos-empezar.mjs`: lo que lleva `opciones` se contesta eligiendo una, y «Otra» abre una casilla para escribir cuál. Si prefieres uno de Google Forms, que junta las respuestas en una hoja de cálculo, pega su dirección en `formulario`, dentro de `sitio.mjs`: el de la página se cambia por un botón.
+- **Formulario.** Con la `clave` de `contacto.mjs`, manda las respuestas al correo de la red por medio de [Web3Forms](https://web3forms.com/). La clave se pide allí con ese mismo correo; solo sirve para escribirle, así que no es secreta. El plan gratis permite 250 mensajes al mes, no acepta archivos y guarda una copia de cada mensaje hasta tres años, que se puede bajar a siete días en su panel (diciembre de 2026). Sin clave, o si un envío falla, el formulario arma el mismo mensaje para que la persona lo mande desde su correo. Las preguntas están en `campos`, en `textos-empezar.mjs`: lo que lleva `opciones` se contesta eligiendo una, y «Otra» abre una casilla para escribir cuál. Si prefieres uno de Google Forms, que junta las respuestas en una hoja de cálculo, pega su dirección en `formulario`, dentro de `sitio.mjs`: el de la página se cambia por un botón.
 - **Convocatorias.** `resumen` es lo que se ve; `descripcion`, lo que sale al abrirla. Si pones `cierre` (AAAA-MM-DD), la página dice cuántos días faltan y el texto cambia solo a `estadoCerrado` cuando pasa la fecha. La portada muestra la próxima que cierra. Al revisar los plazos, actualiza `revisado` en `sitio.mjs` y la fecha que aparece en `textos-oportunidades.mjs`.
 - **Temas.** El `slug` es parte de la dirección (`/oportunidades/#codigos-css`). No lo cambies una vez publicado. De cada tema se dicen la pregunta y qué hace falta saber; `idea`, que explica un poco más, es opcional. El plan se conversa después con cada estudiante. Si agregas un tema, agrégalo también en `pdf-temas.mjs`.
 - **«Por carrera».** Es un borrador: sale en la vista local, pero no en el sitio publicado. Para publicarla, pásala de `borradores` a `paginas` en `scripts/build.mjs` y ponla en `navegacion`, en `sitio.mjs`. Lo que explica un concepto es una cita de `citas.mjs`, copiada tal cual y con su enlace, o una frase que ya estaba en el sitio. Todo corte se marca con […]. Wikipedia pide decir de dónde sale el texto y que su licencia es CC BY-SA 4.0: está al final de la página. La revista *¿Cómo ves?* permite copiar sus textos sin fines de lucro, con la fuente completa y la dirección.
@@ -120,7 +120,7 @@ Cada una tiene su archivo en `src/estatico/js/`. Una página carga solo las suya
 | `anios.js`, `mundo.js` | Las gráficas que avanzan año por año, y el mapa del mundo | por qué cuántica |
 | `carreras.js` | Las carreras, de una en una | oportunidades y por carrera |
 | `esferas.js`, `toro.js`, `ruido.js`, `brazo.js` | Una figura por carrera, y la de las ideas fuera de la cuántica | oportunidades |
-| `formulario.js` | Arma el mensaje con lo que se escribió | cómo empezar |
+| `formulario.js` | Manda lo que se escribió, o arma con ello un correo | cómo empezar |
 | `qubit.js` | El qubit como vector | cómo empezar |
 | `cuadrado.js`, `rosca.js`, `potencias.js`, `transmon.js`, `iones.js`, `atomos.js`, `fotones.js`, `rmn.js`, `nevera.js` | Las de cada materia y las cinco computadoras cuánticas | por carrera (borrador) |
 
@@ -167,6 +167,7 @@ Para mantener la verificación de Google Search Console, conserva `src/estatico/
 - Ni la página ni el PDF explican qué pide cada universidad en una tesis, ni desglosan los proyectos: eso se conversa con cada estudiante y su profesor asesor. Solo se dice que la tesis puede ser una síntesis si la facultad lo acepta, porque no todas la aceptan.
 - Cada cifra tiene su fuente. Si agregas una, agrega también de dónde sale.
 - Se dice «computadora cuántica», no «máquina».
+- Este repositorio es público: no guardes aquí nombres, correos ni mensajes de quienes llenan el formulario.
 - Si nombras el trabajo de una persona, avísale antes. En el pie va solo el correo de la red, a propósito; los de Danesh y Marc están en la portada, en la lista de integrantes.
 
 ## Letra

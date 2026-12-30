@@ -413,6 +413,7 @@ figure { margin: 0; }
 .boton { --de: var(--azul); --a: #fff; display: inline-flex; align-items: center; min-height: 2.9rem; padding: .5rem 1.2rem; border: 2px solid var(--de); border-radius: 4px; background: none; color: var(--de); font: 700 1.12rem/1.2 var(--sans); cursor: pointer; }
 .boton--lleno, .boton:hover { background: var(--de); color: var(--a); text-decoration: none; }
 .boton--lleno:hover { background: none; color: var(--de); }
+.boton[aria-disabled="true"] { opacity: .65; cursor: progress; }
 .cierre .boton { --de: #fff; --a: var(--azul); }
 .cierre .botones { margin: 0; }
 
@@ -435,7 +436,7 @@ figure { margin: 0; }
 .opciones :checked + span { border-color: var(--azul); background: var(--azul); color: #fff; font-weight: 700; }
 .opciones :focus-visible + span { outline: 3px solid var(--rojo); outline-offset: 3px; }
 .formulario .botones { margin-top: 0; }
-.formulario__listo { font: 400 1.15rem/1.6 var(--sans); }
+.formulario__listo { font: 400 1.15rem/1.6 var(--sans); overflow-wrap: anywhere; }
 
 /* Movimiento. Los textos y las listas suben un poco al aparecer; los títulos grandes (h1, h2 y los de
    .razon) se quedan quietos. La cabeza de cada página lo hace al cargar, sin JavaScript; el resto, al bajar (js/aparecer.js
