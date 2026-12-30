@@ -79,6 +79,10 @@ for (const archivo of paginas) {
 if (process.env.PUBLICAR) {
   const base = sitio.url + sitio.rutaBase;
   const rutas = ['', ...navegacion.map((p) => p.ruta)];
+  const imagen = await readFile(path.join(DIST, 'img/social.png'));
+  if (imagen.length > 600000 || imagen.readUInt32BE(16) !== 1200 || imagen.readUInt32BE(20) !== 630) {
+    errores.push('La imagen para compartir debe medir 1200 × 630 px y pesar como máximo 600 kB');
+  }
   const sitemap = await leer(path.join(DIST, 'sitemap.xml'));
   const robots = await leer(path.join(DIST, 'robots.txt'));
   if (!robots.includes(`Sitemap: ${base}sitemap.xml`)) errores.push('robots.txt no apunta al mapa del sitio');
@@ -88,7 +92,9 @@ if (process.env.PUBLICAR) {
   for (const ruta of rutas) {
     const url = base + ruta, html = await leer(path.join(DIST, ruta, 'index.html'));
     if (!html.includes(`rel="canonical" href="${url}"`) || !html.includes(`property="og:url" content="${url}"`) ||
-        !html.includes(`property="og:image" content="${base}img/social.png`) || !sitemap.includes(`<loc>${url}</loc>`)) {
+        !html.includes(`property="og:image" content="${base}img/social.png`) ||
+        !html.includes(`name="twitter:image" content="${base}img/social.png`) ||
+        !html.includes('property="og:image:type" content="image/png"') || !sitemap.includes(`<loc>${url}</loc>`)) {
       errores.push(`Revisa la dirección canónica, la vista al compartir y el mapa del sitio para ${url}`);
     }
   }
