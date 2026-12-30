@@ -1,7 +1,8 @@
 // Textos de la página «Por qué cuántica» (trato de tú). Cada parte contesta una pregunta.
 //
 // Cada cifra lleva el enlace a su fuente (25 al 29 de diciembre de 2026). Las de publicaciones
-// salen de publicaciones.mjs: al añadir un año hay que revisar este texto.
+// salen de publicaciones.mjs, y su fuente está en la tabla de los números, año por año. Al añadir
+// un año hay que revisar este texto.
 //
 // `mas` es lo que se ve al pulsar «Leer más».
 
@@ -21,7 +22,6 @@ export const textosPorQue = {
   publicaciones: {
     titulo: 'Publicaciones de cuántica por país a lo largo de los años',
     texto: [
-      'Entre 2005 y 2025, los artículos sobre este tema se multiplicaron por 4.4. Los de todas las ciencias juntas, por 2.4. En 2025, el <a href="https://www.nobelprize.org/prizes/physics/2025/press-release/">Nobel de Física</a> fue para los experimentos que mostraron efectos cuánticos en un circuito eléctrico, la base de algunas de las computadoras cuánticas de hoy.',
       'En América Latina publican sobre todo Brasil, México, Argentina, Chile y Colombia. Panamá casi no aparece todavía.',
     ],
     figura: {
@@ -35,8 +35,6 @@ export const textosPorQue = {
       unidad: 'artículos',
       control: 'Escoge un año',
       pista: 'Toca un país para acercarte y ver cuántos publicó.',
-      leyenda: 'Mientras más oscuro el país, más artículos con algún autor allí. Cuenta hecha con <a href="https://openalex.org">OpenAlex</a>, una base de datos abierta, el 25 de diciembre de 2026.',
-      enlaceConsulta: 'Ver la consulta',
     },
   },
 
@@ -84,4 +82,5 @@ export const textosPorQue = {
   },
 
   datos: 'Los números, año por año',
+  fuente: 'Los artículos se contaron con <a href="https://openalex.org">OpenAlex</a>, una base de datos abierta, el 25 de diciembre de 2026.',
 };

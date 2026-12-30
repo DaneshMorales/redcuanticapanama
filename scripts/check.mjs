@@ -115,8 +115,8 @@ for (const [de, [destino, partes = {}]] of Object.entries(anteriores)) for (cons
 
 // Las cifras escritas a mano en los textos tienen que ser las de los datos que dibujan las gráficas.
 {
-  const { desde, articulos, todas, paises } = publicaciones, dinero = textosPorQue.dinero.figura;
-  const miles = (n) => n.toLocaleString('en-US'), veces = (serie) => (serie.at(-1) / serie[2005 - desde]).toFixed(1);
+  const { desde, articulos, paises } = publicaciones, dinero = textosPorQue.dinero.figura;
+  const miles = (n) => n.toLocaleString('en-US');
   const anio = desde + articulos.length - 1, total = miles(articulos.at(-1)), monto = miles(dinero.serie.at(-1));
   const cuantos = Object.values(paises).filter((s) => !s.endsWith(' 0')).length;
   const revisar = (archivo, objeto, frases) => {
@@ -124,7 +124,7 @@ for (const [de, [destino, partes = {}]] of Object.entries(anteriores)) for (cons
     for (const f of frases) if (!texto.includes(f)) errores.push(`${archivo}: según los datos debería decir «${f}»`);
   };
   revisar('textos-por-que.mjs', textosPorQue, [
-    `se multiplicaron por ${veces(articulos)}`, `todas las ciencias juntas, por ${veces(todas)}`, `${total} en ${anio}`, `en ${anio}, ${cuantos}`,
+    `${total} en ${anio}`, `en ${anio}, ${cuantos}`,
     `recibieron ${monto} millones`, `${monto} en ${dinero.desde + dinero.serie.length - 1}`,
   ]);
 }

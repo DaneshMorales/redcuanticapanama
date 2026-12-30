@@ -8,12 +8,11 @@ export const pdfResumen = {
   porque: {
     titulo: 'Por qué cuántica',
     datos: [
-      { cifra: '×4.4', texto: 'Lo que crecieron, de 2005 a 2025, los artículos sobre computación e información cuántica. Los de todas las ciencias juntas, ×2.4.' },
       { cifra: '2029', texto: 'El año en que IBM planea tener lista su primera computadora cuántica grande que corrige errores.' },
       { cifra: '0', texto: 'Los laboratorios que necesitas. Lo que hace falta para empezar se aprende en la licenciatura.' },
     ],
     cierre: 'Estamos viviendo una época muy interesante: los investigadores de hoy en día serán considerados como los pioneros de la computación cuántica en el futuro.',
-    fuentes: 'Fuentes: OpenAlex e IBM.',
+    fuentes: 'Fuente: IBM.',
   },
 
   temas: {

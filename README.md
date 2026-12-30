@@ -62,7 +62,7 @@ Todo el texto está en `src/contenido/`. Admite HTML sencillo (`<em>`, `<strong>
 | Qué | Archivo |
 | --- | --- |
 | Nombre, dirección, mapa del sitio, fecha de revisión, formulario externo, direcciones anteriores | `sitio.mjs` |
-| Correo, teléfono de WhatsApp y pie de página | `contacto.mjs` |
+| Correo de la red y pie de página | `contacto.mjs` |
 | Portada | `textos-inicio.mjs` |
 | Por qué cuántica | `textos-por-que.mjs` |
 | Oportunidades para estudiantes | `textos-oportunidades.mjs` |
@@ -70,7 +70,7 @@ Todo el texto está en `src/contenido/`. Admite HTML sencillo (`<em>`, `<strong>
 | Artículos, libros y cursos de los temas; se ven en la página y en el PDF | `referencias.mjs` |
 | Cómo empezar, con las preguntas del formulario | `textos-empezar.mjs` |
 | Convocatorias, material gratuito y colegio | `recursos.mjs` |
-| Estudiantes e investigadores de la red | `integrantes.mjs` |
+| Estudiantes e investigadores de la red, con su correo | `integrantes.mjs` |
 | Los dos PDF | `pdf-resumen.mjs`, `pdf-temas.mjs` |
 | Artículos sobre cuántica por año y por país | `publicaciones.mjs`; lo escribe un programa, no se edita a mano |
 | Por carrera (borrador) y sus citas | `textos-carreras.mjs`, `citas.mjs` |
@@ -78,7 +78,7 @@ Todo el texto está en `src/contenido/`. Admite HTML sencillo (`<em>`, `<strong>
 
 - **Integrantes.** Para sumar a alguien, copia un bloque de `integrantes.mjs` y cambia los datos. Pídele permiso antes.
 - **«Escríbenos».** Donde se invita a escribir, la palabra enlaza a `#contacto`, que está al pie de todas las páginas.
-- **Formulario.** No manda ni guarda nada: arma un mensaje y abre WhatsApp o el correo de quien lo llena. Si prefieres uno de Google Forms, que junta las respuestas en una hoja de cálculo, pega su dirección en `formulario`, dentro de `sitio.mjs`: el de la página se cambia por un botón.
+- **Formulario.** No manda ni guarda nada: arma un mensaje y abre el correo de quien lo llena. Si prefieres uno de Google Forms, que junta las respuestas en una hoja de cálculo, pega su dirección en `formulario`, dentro de `sitio.mjs`: el de la página se cambia por un botón.
 - **Convocatorias.** `resumen` es lo que se ve; `descripcion`, lo que sale al abrirla. Si pones `cierre` (AAAA-MM-DD), la página dice cuántos días faltan y el texto cambia solo a `estadoCerrado` cuando pasa la fecha. La portada muestra la próxima que cierra. Al revisar los plazos, actualiza `revisado` en `sitio.mjs` y la fecha que aparece en `textos-oportunidades.mjs`.
 - **Temas.** El `slug` es parte de la dirección (`/oportunidades/#codigos-css`). No lo cambies una vez publicado. De cada tema se dicen la pregunta y qué hace falta saber; `idea`, que explica un poco más, es opcional. El plan se conversa después con cada estudiante. Si agregas un tema, agrégalo también en `pdf-temas.mjs`.
 - **«Por carrera».** Es un borrador: sale en la vista local, pero no en el sitio publicado. Para publicarla, pásala de `borradores` a `paginas` en `scripts/build.mjs` y ponla en `navegacion`, en `sitio.mjs`. Lo que explica un concepto es una cita de `citas.mjs`, copiada tal cual y con su enlace, o una frase que ya estaba en el sitio. Todo corte se marca con […]. Wikipedia pide decir de dónde sale el texto y que su licencia es CC BY-SA 4.0: está al final de la página. La revista *¿Cómo ves?* permite copiar sus textos sin fines de lucro, con la fuente completa y la dirección.
@@ -169,7 +169,7 @@ Para mantener la verificación de Google Search Console, conserva `src/estatico/
 - Ni la página ni los PDF explican qué pide cada universidad en una tesis, ni desglosan los proyectos: eso se conversa con cada estudiante y su profesor asesor. Solo se dice que la tesis puede ser una síntesis si la facultad lo acepta, porque no todas la aceptan.
 - Cada cifra tiene su fuente. Si agregas una, agrega también de dónde sale.
 - Se dice «computadora cuántica», no «máquina».
-- Si nombras el trabajo de una persona, avísale antes. En el pie va solo el contacto de Danesh, a propósito.
+- Si nombras el trabajo de una persona, avísale antes. En el pie va solo el correo de la red, a propósito; los de Danesh y Marc están en la portada, en la lista de integrantes.
 
 ## Letra
 

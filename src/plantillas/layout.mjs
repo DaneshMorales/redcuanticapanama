@@ -5,7 +5,7 @@ import { contacto } from '../contenido/contacto.mjs';
 import { logo } from './graficos.mjs';
 import { puerta } from './puertas.mjs';
 import { RESUMEN, botonPdf } from './componentes.mjs';
-import { esc, fechaLarga, conRaiz, enlaceWhatsapp } from './utilidades.mjs';
+import { esc, fechaLarga, conRaiz } from './utilidades.mjs';
 
 // Un texto que se deja vacío ('') no deja hueco en la página.
 const sinHuecos = (html) => html.replace(/<(p|li|h[34]|dd)( class="[^"]*")?>\s*<\/\1>\n?/g, '');
@@ -82,8 +82,7 @@ function cierre(ctx) {
     <div class="cierre__rejilla">
       <h2>${c.titulo}</h2>
       <ul class="contactos">
-        <li><span>${c.rotulos.correo}</span> <a href="mailto:${esc(c.correo)}?subject=${encodeURIComponent(c.asunto)}">${esc(c.correo)}</a></li>
-        <li><span>${c.rotulos.whatsapp}</span> <a href="${enlaceWhatsapp(c.telefono)}">${c.telefono.replaceAll(' ', '&nbsp;')}</a></li>
+        <li><span>${c.rotulo}</span> <a href="mailto:${esc(c.correo)}?subject=${encodeURIComponent(c.asunto)}">${esc(c.correo)}</a></li>
       </ul>
       <p class="botones"><a class="boton" href="https://wa.me/?text=${encodeURIComponent(`${c.compartir} ${direccion}`)}">${c.pasar}</a>${ctx.materiales.has(RESUMEN) ? ` ${botonPdf(RESUMEN, c.resumen, ctx)}` : ''}</p>
     </div>

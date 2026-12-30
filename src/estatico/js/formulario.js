@@ -1,8 +1,8 @@
-// El formulario de «Cómo empezar». No manda ni guarda nada: con lo que se escribe arma un mensaje y abre WhatsApp o
-// el correo de quien lo llena, que lo revisa y lo envía.
+// El formulario de «Cómo empezar». No manda ni guarda nada: con lo que se escribe arma un mensaje y abre el
+// correo de quien lo llena, que lo revisa y lo envía.
 
 document.querySelectorAll('[data-formulario]').forEach((formulario) => {
-  const { telefono, correo, asunto, saludo } = JSON.parse(formulario.dataset.formulario);
+  const { correo, asunto, saludo } = JSON.parse(formulario.dataset.formulario);
   const listo = formulario.querySelector('[data-listo]'), copiar = formulario.querySelector('[data-copiar]');
   formulario.hidden = false;
   document.querySelectorAll('[data-sin-js]').forEach((p) => { p.hidden = true; });
@@ -15,9 +15,7 @@ document.querySelectorAll('[data-formulario]').forEach((formulario) => {
 
   formulario.addEventListener('submit', (ev) => {
     ev.preventDefault();
-    const texto = encodeURIComponent(mensaje());
-    if (ev.submitter?.value === 'correo') window.location.href = `mailto:${correo}?subject=${encodeURIComponent(asunto)}&body=${texto}`;
-    else window.open(`https://wa.me/${telefono.replace(/\D/g, '')}?text=${texto}`, '_blank', 'noopener');
+    window.location.href = `mailto:${correo}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(mensaje().replace(/\n/g, '\r\n'))}`; // el correo pide \r\n
     listo.hidden = false;
   });
 

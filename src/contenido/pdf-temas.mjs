@@ -7,7 +7,7 @@ export const pdfTemas = {
   bajada: 'Nueve ideas para estudiantes de Matemática, Física e Ingeniería en Panamá',
   entrada: 'Con cualquiera de estos temas se puede escribir una tesis, o empezar a investigar por curiosidad. No hace falta un laboratorio.',
   // Los nombres entre llaves son los de `cursos`, en recursos.mjs, y llevan su enlace.
-  base: 'La cuántica básica se aprende por el camino, con material gratuito en español: el curso {{Fundamentos de la información cuántica}}, de IBM; el libro {{Física universitaria, volumen 3}}, de OpenStax, y los videos {{Esencia del álgebra lineal}}, de 3Blue1Brown.',
+  base: 'Saber de mecánica cuántica es recomendable, pero no obligatorio. Material gratuito: el curso {{Fundamentos de la información cuántica}}, de IBM; los videos {{Esencia del álgebra lineal}}, de 3Blue1Brown, y el libro {{Linear Algebra Done Right}}, de Axler.',
 
   materias: {
     titulo: 'Las materias que ayudan',

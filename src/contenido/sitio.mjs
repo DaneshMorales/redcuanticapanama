@@ -23,7 +23,7 @@ export const sitio = {
   revisado: '2026-12-30',
 
   // Un formulario hecho en otro servicio, como Google Forms. Vacío = se usa el de la página «Cómo empezar»,
-  // que arma un mensaje de WhatsApp o un correo.
+  // que arma un correo.
   formulario: '',
 };
 

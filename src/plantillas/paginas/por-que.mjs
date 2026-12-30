@@ -5,7 +5,7 @@ import * as publicaciones from '../../contenido/publicaciones.mjs';
 import { indice, leerMas, botonRepetir, columnas, miles } from '../componentes.mjs';
 import { mapaMundo, vistasMundo, pais } from '../graficos.mjs';
 import { TRAMOS } from '../../estatico/js/mundo.js';
-import { conRaiz, parrafos, enlace, esc } from '../utilidades.mjs';
+import { conRaiz, parrafos } from '../utilidades.mjs';
 
 export const ruta = 'por-que/';
 
@@ -31,7 +31,6 @@ function figuraPublicaciones(f) {
     <input id="anio-articulos" type="range" min="${publicaciones.desde}" max="${ultimo}" value="${ultimo}" aria-label="${f.control}">
   </div>
   <figcaption>
-    <p>${f.leyenda} ${enlace(publicaciones.consulta, f.enlaceConsulta)}.</p>
     <p class="mando">${botonRepetir()}</p>
   </figcaption>
 </figure>`;
@@ -66,7 +65,7 @@ function tablaDatos(r) {
   return `<details class="desplegable">
   <summary><h3>${r.datos}</h3></summary>
   <div class="desplegable__cuerpo">
-    <p>En ${ultimo}, los diez países con más artículos fueron ${lista(orden.slice(0, 10).map(conCifra))}. En América Latina: ${lista(orden.filter(({ p, n }) => america.includes(p) && n.at(-1) > 0).map(conCifra))}. Un artículo con autores de varios países cuenta en cada uno.</p>
+    <p>En ${ultimo}, los diez países con más artículos fueron ${lista(orden.slice(0, 10).map(conCifra))}. En América Latina: ${lista(orden.filter(({ p, n }) => america.includes(p) && n.at(-1) > 0).map(conCifra))}. Un artículo con autores de varios países cuenta en cada uno. ${r.fuente}</p>
     <table class="tabla">
       <thead><tr><th scope="col">Año</th><th scope="col">Artículos</th><th scope="col">Países y territorios</th><th scope="col">Dinero a empresas (millones de dólares)</th></tr></thead>
       <tbody>

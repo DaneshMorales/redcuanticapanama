@@ -16,7 +16,7 @@ import { pdfResumen as r } from '../../src/contenido/pdf-resumen.mjs';
 import { pdfTemas as g } from '../../src/contenido/pdf-temas.mjs';
 import { GUIA, RESUMEN } from '../../src/plantillas/componentes.mjs';
 import { logo, SOBRE_AZUL, bandera, mapaPuntos, circuitoRepeticion, dosEsferas, toro } from '../../src/plantillas/graficos.mjs';
-import { esc, enlaceWhatsapp } from '../../src/plantillas/utilidades.mjs';
+import { esc } from '../../src/plantillas/utilidades.mjs';
 import { qrSVG } from './qr.mjs';
 
 const aqui = path.dirname(fileURLToPath(import.meta.url));
@@ -49,7 +49,7 @@ svg{display:block}
 const documento = (titulo, estilo, hojas) => `<!doctype html><html lang="es-PA"><head><meta charset="utf-8"><title>${esc(titulo)}</title><style>\n${letras}\n${COMUN}\n${estilo}</style></head><body>${hojas.join('\n')}</body></html>`;
 
 const marca = (colores) => `<p class="marca">${logo(colores)}<span>${esc(sitio.nombre)}</span></p>`;
-const vias = () => [[contacto.rotulos.whatsapp, a(enlaceWhatsapp(contacto.telefono), contacto.telefono.replaceAll(' ', '&nbsp;'))], ['Correo', a(`mailto:${contacto.correo}`, contacto.correo)], ['Página', a(DIRECCION, CORTA)]];
+const vias = () => [[contacto.rotulo, a(`mailto:${contacto.correo}`, contacto.correo)], ['Página', a(DIRECCION, CORTA)]];
 
 // --- El resumen: cuatro hojas de 8 × 10 pulgadas, la forma que mejor se ve en un teléfono y que admiten las redes --------
 const resumen = () => documento(r.titulo, `@page{size:8in 10in;margin:0}
@@ -66,9 +66,9 @@ h2{font-size:66px}
 .direccion{font:700 25px/1.3 var(--sans);margin-top:8px}
 .portada .mapa{width:716px;margin:46px 0 0 -34px;overflow:visible}
 .portada .m-lineas{stroke:#5b82d8}.portada .m-puntos{stroke:#fff}.portada .m-error{stroke:#ff6f67}.portada .m-arreglo{stroke:#a9c4ff}.portada .m-luz{fill:#fff}
-.datos{margin-top:44px;display:grid;gap:38px}
-.datos li{display:grid;grid-template-columns:182px 1fr;gap:28px;align-items:start}
-.datos b{font-size:88px;line-height:.86;color:var(--azul);letter-spacing:-.03em;font-weight:800}
+.datos{margin-top:64px;display:grid;gap:62px}
+.datos li{display:grid;grid-template-columns:206px 1fr;gap:28px;align-items:start;font-size:32px}
+.datos b{font-size:100px;line-height:.86;color:var(--azul);letter-spacing:-.03em;font-weight:800}
 .cierre{margin-top:auto;padding-top:30px;border-top:2px solid var(--linea);font-weight:800;font-size:35px;line-height:1.2;text-wrap:balance}
 .fuentes{font:400 18px/1.3 var(--sans);color:var(--gris);margin-top:16px}
 .texto{margin-top:18px}
@@ -81,16 +81,15 @@ h2{font-size:66px}
 .pasos li::before{content:counter(p);font-weight:800;font-size:52px;line-height:.86}
 .meta{margin-top:28px;padding-top:24px;border-top:2px solid #6d8fda}
 .contacto{margin-top:auto;display:grid;grid-template-columns:1fr 160px;gap:30px;align-items:end}
-.contacto dt{font:400 20px/1.2 var(--sans);color:#d3def7}
-.contacto dd{font:700 26px/1.2 var(--sans);margin-bottom:13px}
+.contacto dt{font:400 22px/1.2 var(--sans);color:#d3def7}
+.contacto dd{font:700 34px/1.2 var(--sans);margin-bottom:15px}
 .contacto dd:last-child{margin-bottom:0}
 .qr{width:160px;height:160px}
-.azul .contacto + .direccion{margin-top:20px}
-.aval{font:400 17px/1.35 var(--sans);color:#d3def7;margin-top:14px}`, [
+.aval{font:400 17px/1.35 var(--sans);color:#d3def7;margin-top:24px}`, [
   `<section class="hoja azul portada">${marca(SOBRE_AZUL)}<h1>${textosInicio.titulo}</h1>${mapaPuntos({ titulo: textosInicio.correccion.titulo, descripcion: 'Mapa de Panamá hecho con puntos.' })}<div class="alpie">${bandera()}<div><p class="para">${r.para}</p><p class="direccion">${a(DIRECCION, CORTA)}</p></div></div></section>`,
   `<section class="hoja"><h2>${r.porque.titulo}</h2><ul class="datos">${r.porque.datos.map((d) => `<li><b>${d.cifra}</b><p>${d.texto}</p></li>`).join('')}</ul><p class="cierre">${r.porque.cierre}</p><p class="fuentes">${r.porque.fuentes}</p></section>`,
   `<section class="hoja"><h2>${r.temas.titulo}</h2><p class="texto">${r.temas.texto}</p><div class="carreras">${grupos.map((k) => `<div><h3>${k.nombre}</h3><ul>${temas.filter((x) => x.grupo === k.clave).map((x) => `<li>${x.titulo}</li>`).join('')}</ul></div>`).join('')}</div><p class="ademas">${r.temas.ademas}</p></section>`,
-  `<section class="hoja azul"><h2>${r.empezar.titulo}</h2><ol class="pasos">${r.empezar.pasos.map((p) => `<li><p>${p}</p></li>`).join('')}</ol><p class="meta">${r.empezar.meta}</p><div class="contacto"><dl>${vias().slice(0, 2).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>${a(DIRECCION, qrSVG(DIRECCION))}</div><p class="direccion">${a(DIRECCION, CORTA)}</p><p class="aval">${contacto.pie.join(' ')} ${mes}.</p></section>`,
+  `<section class="hoja azul"><h2>${r.empezar.titulo}</h2><ol class="pasos">${r.empezar.pasos.map((p) => `<li><p>${p}</p></li>`).join('')}</ol><p class="meta">${r.empezar.meta}</p><div class="contacto"><dl>${vias().map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>${a(DIRECCION, qrSVG(DIRECCION))}</div><p class="aval">${contacto.pie.join(' ')} ${mes}.</p></section>`,
 ]);
 
 // --- La guía de temas: la portada y una hoja por carrera, de tamaño carta --------------------------------------------------------------------

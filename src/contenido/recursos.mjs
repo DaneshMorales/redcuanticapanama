@@ -149,14 +149,15 @@ export const cursos = [
     descripcion: 'Curso gratuito de IBM, escrito por John Watrous y traducido al español. Pide álgebra lineal básica y números complejos.',
   },
   {
-    nombre: 'Física universitaria, volumen 3',
-    url: 'https://openstax.org/books/f%C3%ADsica-universitaria-volumen-3/pages/7-introduccion',
-    descripcion: 'Libro gratuito de OpenStax, en español. El capítulo 7 es de mecánica cuántica.',
-  },
-  {
     nombre: 'Esencia del álgebra lineal',
     url: 'https://www.youtube.com/playlist?list=PLIb_io8a5NB2DddFf-PwvZDCOUNT1GZoA',
-    descripcion: 'Videos cortos de 3Blue1Brown, en español. Sirven para ver qué hace una matriz antes de calcular con ella.',
+    descripcion: 'Videos cortos de 3Blue1Brown, en español. El álgebra lineal es esencial para las ciencias cuánticas.',
+  },
+  {
+    nombre: 'Linear Algebra Done Right',
+    lang: 'en',
+    url: 'https://linear.axler.net/LADR4e.pdf',
+    descripcion: 'Libro de álgebra lineal de Sheldon Axler, en inglés. El autor comparte el PDF gratis en su página.',
   },
 ];
 
@@ -171,12 +172,7 @@ export const lecturas = [
     nombre: 'Quantum Computation and Quantum Information',
     lang: 'en',
     url: 'https://www.cambridge.org/highereducation/books/quantum-computation-and-quantum-information/01E10196D0A682A6AEFFEA52D53BE9AE',
-    descripcion: 'El libro de Nielsen y Chuang, el clásico del área. En inglés; búscalo primero en una biblioteca.',
-  },
-  {
-    nombre: 'arXiv',
-    url: 'https://arxiv.org/',
-    descripcion: 'Aquí se publican gratis muchísimos artículos de física y matemática, a menudo antes de que los revise una revista.',
+    descripcion: 'Conocido como la «Biblia» de la computación e información cuántica. Libro escrito por Michael Nielsen e Isaac Chuang.',
   },
 ];
 
@@ -185,6 +181,11 @@ export const colegio = [
     nombre: 'Problemas de la Olimpiada Panameña de Matemática',
     url: 'https://opm.org.pa/recursos/',
     descripcion: 'Problemas de competencias anteriores, para resolver con calma y con compañeros.',
+  },
+  {
+    nombre: 'Olimpiada Panameña de Física',
+    url: 'http://www.onfpanama.org/',
+    descripcion: 'Una competencia nacional para estudiantes de décimo a duodécimo grado. En su página están el temario y las pruebas de otros años.',
   },
   {
     nombre: 'FUNDAPROMAT',

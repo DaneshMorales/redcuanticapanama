@@ -2,9 +2,8 @@
 
 export const contacto = {
   titulo: 'Escríbenos',
-  correo: 'danesh.moraleshashemi@uwaterloo.ca',
-  telefono: '+1 226 507 1167', // WhatsApp, con el código del país
-  rotulos: { correo: 'Correo de Danesh Morales Hashemi', whatsapp: 'WhatsApp' },
+  rotulo: 'Correo',
+  correo: 'info@cuanticapanama.com', // el oficial de la red; el de cada persona está en integrantes.mjs
   asunto: 'Red Panameña de Computación e Información Cuántica',
 
   pasar: 'Compartir por WhatsApp',

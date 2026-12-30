@@ -14,14 +14,14 @@ const recurso = (r) => `<li><h3>${enlace(r.url, r.lang ? `<span lang="${r.lang}"
 ${plazo(r)}<p>${r.descripcion}</p></li>`;
 
 // --- El formulario -------------------------------------------------------------------------
-// No manda nada por su cuenta: js/formulario.js arma con él un mensaje de WhatsApp o un correo. Sin JavaScript queda
+// No manda nada por su cuenta: js/formulario.js arma con él un correo. Sin JavaScript queda
 // escondido y se ve en su lugar el párrafo `sin`.
 const c = t.cuentanos, k = c.campos;
 const pista = (id) => (k[id].pista ? `<span class="campo__pista" id="${id}-pista">${k[id].pista}</span>` : '');
 const datos = (id) => `id="${id}" name="${id}" data-rotulo="${esc(k[id].nombre)}"${k[id].pista ? ` aria-describedby="${id}-pista"` : ''}`;
 const campo = (id, control, clase = '') => `<div class="campo${clase}"><label for="${id}">${k[id].nombre}</label>${pista(id)}${control}</div>`;
 
-const formulario = () => `<form class="formulario" data-formulario="${esc(JSON.stringify({ telefono: contacto.telefono, correo: contacto.correo, asunto: contacto.asunto, saludo: c.saludo }))}" hidden>
+const formulario = () => `<form class="formulario" data-formulario="${esc(JSON.stringify({ correo: contacto.correo, asunto: contacto.asunto, saludo: c.saludo }))}" hidden>
     ${campo('nombre', `<input ${datos('nombre')} type="text" autocomplete="name" required>`, ' campo--ancho')}
     ${campo('universidad', `<input ${datos('universidad')} type="text" list="universidades" autocomplete="organization" required><datalist id="universidades">${k.universidad.opciones.map((o) => `<option value="${esc(o)}"></option>`).join('')}</datalist>`, ' campo--ancho')}
     ${campo('carrera', `<input ${datos('carrera')} type="text" required>`)}
@@ -29,8 +29,8 @@ const formulario = () => `<form class="formulario" data-formulario="${esc(JSON.s
     <fieldset class="campo campo--ancho"><legend>${k.ingles.nombre}</legend><div class="opciones">${k.ingles.opciones.map((o, i) => `<label><input type="radio" name="ingles" value="${esc(o)}" data-rotulo="${esc(k.ingles.nombre)}"${i ? '' : ' required'}><span>${o}</span></label>`).join('')}</div></fieldset>
     ${campo('interes', `<textarea ${datos('interes')} rows="4" required></textarea>`, ' campo--ancho')}
     <p class="campo--ancho">${c.curriculum}</p>
-    <p class="botones campo--ancho"><button class="boton boton--lleno" type="submit" value="whatsapp">${c.enviar.whatsapp}</button> <button class="boton boton--lleno" type="submit" value="correo">${c.enviar.correo}</button></p>
-    <p class="formulario__listo campo--ancho" role="status" data-listo hidden>${c.listo} ${contacto.telefono.replaceAll(' ', '&nbsp;')} o a ${esc(contacto.correo)}. <button class="mando__boton" type="button" data-copiar data-copiado="${c.copiado}">${c.enviar.copiar}</button></p>
+    <p class="botones campo--ancho"><button class="boton boton--lleno" type="submit">${c.enviar.correo}</button></p>
+    <p class="formulario__listo campo--ancho" role="status" data-listo hidden>${c.listo} ${esc(contacto.correo)}. <button class="mando__boton" type="button" data-copiar data-copiado="${c.copiado}">${c.enviar.copiar}</button></p>
   </form>`;
 
 export function render(ctx) {

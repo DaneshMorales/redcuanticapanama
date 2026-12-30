@@ -22,8 +22,8 @@ export const textosEmpezar = {
       indice: { nombre: 'Índice académico', pista: 'Déjalo en blanco si todavía no tienes.' },
       interes: { nombre: '¿Qué te interesa?', pista: 'Un tema de tesis, una materia que te gustó o una pregunta.' },
     },
-    curriculum: 'Al enviar se abre tu WhatsApp o tu correo con el mensaje listo. Si quieres, adjunta tu currículum en PDF antes de mandarlo.',
-    enviar: { whatsapp: 'Enviar por WhatsApp', correo: 'Enviar por correo', copiar: 'Copiar el mensaje' },
+    curriculum: 'Al enviar se abre tu correo con el mensaje listo. Si quieres, adjunta tu currículum en PDF antes de mandarlo.',
+    enviar: { correo: 'Enviar por correo', copiar: 'Copiar el mensaje' },
     listo: '¿No se abrió? Copia el mensaje y mándalo a',
     copiado: 'Copiado.',
     // Cómo empieza el mensaje
@@ -32,7 +32,7 @@ export const textosEmpezar = {
 
   recursos: {
     titulo: 'Para estudiar por tu cuenta',
-    texto: ['Para empezar en información cuántica basta el álgebra lineal: vectores, matrices y valores propios. La mecánica cuántica se aprende en el camino.'],
+    texto: ['Para empezar en información cuántica basta el álgebra lineal: vectores, matrices y valores propios. Saber de mecánica cuántica es recomendable, pero no obligatorio.'],
     qubit: {
       titulo: 'Un qubit es un vector',
       descripcion: 'A la izquierda, una flecha de largo uno entre dos ejes, llamados 0 y 1, con sus dos componentes marcadas. A la derecha, el resultado de medir cien veces: la parte de ceros y la de unos se acercan al cuadrado de cada componente.',
