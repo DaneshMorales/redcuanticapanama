@@ -15,7 +15,7 @@ export const integrantes = [
     correo: 'danesh.morales@cuanticapanama.com',
   },
   {
-    nombre: 'Marc Urcia',
+    nombre: 'Marc Urcia Soto',
     area: '',
     lugar: 'Maestría en Matemática Aplicada (Información Cuántica), Universidad de Waterloo, Canadá',
     correo: 'marc.urcia@cuanticapanama.com',

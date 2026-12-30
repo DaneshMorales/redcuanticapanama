@@ -1,6 +1,6 @@
 # Red Panameña de Computación e Información Cuántica
 
-Sitio de la iniciativa de Danesh Morales Hashemi y Marc Urcia para que estudiantes de física, matemática e ingeniería de Panamá investiguen en computación e información cuántica. Es estático: no tiene servidor, cuentas, analítica ni servicios externos, y todo se puede leer sin JavaScript.
+Sitio de la iniciativa de Danesh Morales Hashemi y Marc Urcia Soto para que estudiantes de física, matemática e ingeniería de Panamá investiguen en computación e información cuántica. Es estático: no tiene servidor, cuentas, analítica ni servicios externos, y todo se puede leer sin JavaScript.
 
 ## Las páginas
 
