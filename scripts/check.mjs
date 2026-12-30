@@ -33,7 +33,13 @@ const errores = [];
 const avisos = [];
 const titulos = new Map();
 const urlsExternas = new Map();
-const paginas = await htmlEn(DIST);
+// Search Console exige un archivo de texto con extensión HTML en la raíz, fuera del mapa de páginas.
+const nombreGoogle = 'google6b3cf2f43b7efe43.html';
+const archivoGoogle = path.join(DIST, nombreGoogle);
+if ((await readFile(archivoGoogle, 'utf8')).trim() !== `google-site-verification: ${nombreGoogle}`) {
+  errores.push('El archivo de verificación de Google no tiene el contenido esperado.');
+}
+const paginas = (await htmlEn(DIST)).filter((archivo) => archivo !== archivoGoogle);
 const cache = new Map();
 const leer = async (p) => { if (!cache.has(p)) cache.set(p, await readFile(p, 'utf8')); return cache.get(p); };
 

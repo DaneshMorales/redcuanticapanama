@@ -151,6 +151,8 @@ GitHub Actions comprueba cada solicitud de cambios y cada actualización de `mai
 
 El dominio se configura en **Settings → Pages** del repositorio de la red. El generador usa `url` y `rutaBase` en `src/contenido/sitio.mjs` para los enlaces, los códigos QR, el mapa del sitio y la imagen al compartir.
 
+Para mantener la verificación de Google Search Console, conserva `src/estatico/google6b3cf2f43b7efe43.html`. Al compilar, queda en la raíz del dominio. El mapa de las cuatro páginas se genera en [sitemap.xml](https://cuanticapanama.com/sitemap.xml).
+
 ### Direcciones anteriores
 
 `npm run redirecciones` arma dos carpetas en `redirects/` con los enlaces de la web personal de Danesh. Solo se copian allí cuando el dominio nuevo ya funciona por HTTPS. Cada enlace conserva su página y su sección. También se mantienen las descargas directas de ambos PDF. Si cambias esos documentos o mueves una sección, actualiza las copias y los enlaces correspondientes en la web personal. Ningún comando de este proyecto modifica otro repositorio.
