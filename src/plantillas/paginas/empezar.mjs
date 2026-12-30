@@ -29,8 +29,8 @@ const elegir = (id, ayuda = '') => {
 };
 
 const formulario = () => `<form class="formulario" data-formulario="${esc(JSON.stringify({ correo: contacto.correo, asunto: contacto.asunto, saludo: c.saludo, clave: contacto.clave || undefined }))}" hidden>
-    ${campo('nombre', `<input ${datos('nombre')} type="text" autocomplete="name" required>`)}${directo ? `
-    ${campo('email', `<input ${datos('email')} type="email" autocomplete="email" required>`)}` : ''}
+    ${campo('nombre', `<input ${datos('nombre')} type="text" autocomplete="name" required>`)}
+    ${campo('email', `<input ${datos('email')} type="email" autocomplete="email" required>`)}
     ${elegir('universidad', ' autocomplete="organization"')}
     ${elegir('carrera')}
     ${campo('interes', `<textarea ${datos('interes')} rows="4" required></textarea>`)}

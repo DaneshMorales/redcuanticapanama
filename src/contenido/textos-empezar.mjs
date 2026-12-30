@@ -17,7 +17,7 @@ export const textosEmpezar = {
     // Lo que lleva `opciones` se contesta eligiendo una; con `otra` sale una casilla para escribir `cual`.
     campos: {
       nombre: { nombre: 'Nombre completo' },
-      email: { nombre: 'Correo electrónico' }, // solo se pide con el envío directo
+      email: { nombre: 'Correo electrónico' },
       universidad: { nombre: 'Universidad donde estudias o estudiaste', opciones: ['Universidad de Panamá', 'Universidad Tecnológica de Panamá'], otra: 'Otra', cual: '¿Cuál?' },
       carrera: { nombre: 'Carrera', opciones: ['Física', 'Matemática', 'Ingeniería'], otra: 'Otra', cual: '¿Cuál?' },
       interes: { nombre: '¿Qué te interesa?', pista: 'Un tema de tesis, una materia que te gustó o una pregunta.' },
