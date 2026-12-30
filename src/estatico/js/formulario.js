@@ -40,7 +40,7 @@ document.querySelectorAll('[data-formulario]').forEach((formulario) => {
     const respuesta = await fetch(SERVICIO, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ access_key: clave, from_name: datos.name, subject: `${datos.name} · ${asunto}`, botcheck: formulario.elements.botcheck.checked, ...datos }),
+      body: JSON.stringify({ access_key: clave, from_name: datos.name, subject: `${datos.name} · ${asunto}`, ...datos, ...(formulario.elements.botcheck.checked && { botcheck: true }) }),
       signal: AbortSignal.timeout?.(20000),
     });
     if (!(await respuesta.json()).success) throw new Error('El servicio no aceptó el mensaje');
