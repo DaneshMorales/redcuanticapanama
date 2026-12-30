@@ -13,13 +13,12 @@ export const textosEmpezar = {
     ],
     externo: 'Llenar el formulario', // el botón, si `formulario` lleva una dirección en sitio.mjs
     // Lo que se lee si el navegador no tiene JavaScript
-    sin: 'Escríbenos con tu nombre completo, tu universidad y tu carrera, tu nivel de inglés, tu índice académico y lo que te interesa. Si quieres, adjunta tu currículum en PDF.',
+    sin: 'Escríbenos con tu nombre completo, tu universidad, tu carrera y lo que te interesa. Si quieres, adjunta tu currículum en PDF.',
+    // Lo que lleva `opciones` se contesta eligiendo una; con `otra` sale una casilla para escribir `cual`.
     campos: {
       nombre: { nombre: 'Nombre completo' },
-      universidad: { nombre: 'Universidad donde estudias o estudiaste', opciones: ['Universidad de Panamá', 'Universidad Tecnológica de Panamá', 'Universidad Autónoma de Chiriquí', 'Universidad Santa María La Antigua'] },
-      carrera: { nombre: 'Carrera', pista: 'Y el año que cursas, o el año en que te graduaste.' },
-      ingles: { nombre: 'Nivel de inglés', opciones: ['Básico', 'Intermedio', 'Avanzado'] },
-      indice: { nombre: 'Índice académico', pista: 'Déjalo en blanco si todavía no tienes.' },
+      universidad: { nombre: 'Universidad donde estudias o estudiaste', opciones: ['Universidad de Panamá', 'Universidad Tecnológica de Panamá'], otra: 'Otra', cual: '¿Cuál?' },
+      carrera: { nombre: 'Carrera', opciones: ['Física', 'Matemática', 'Ingeniería'], otra: 'Otra', cual: '¿Cuál?' },
       interes: { nombre: '¿Qué te interesa?', pista: 'Un tema de tesis, una materia que te gustó o una pregunta.' },
     },
     curriculum: 'Al enviar se abre tu correo con el mensaje listo. Si quieres, adjunta tu currículum en PDF antes de mandarlo.',

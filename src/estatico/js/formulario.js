@@ -7,6 +7,19 @@ document.querySelectorAll('[data-formulario]').forEach((formulario) => {
   formulario.hidden = false;
   document.querySelectorAll('[data-sin-js]').forEach((p) => { p.hidden = true; });
 
+  // Con «Otra» sale la casilla para escribir cuál. Apagada, ni se pide ni entra en el mensaje.
+  formulario.querySelectorAll('[data-otra]').forEach((otra) => {
+    const casilla = document.getElementById(otra.dataset.otra);
+    const mirar = () => { casilla.parentElement.hidden = casilla.disabled = !otra.checked; };
+    formulario.addEventListener('change', ({ target }) => {
+      if (target.name !== otra.name) return;
+      mirar();
+      // Quien elige con el teclado puede estar de paso: a esa persona no se le mueve el cursor
+      if (otra.checked && !otra.matches(':focus-visible')) casilla.focus();
+    });
+    mirar(); // al volver a la página, el navegador recuerda lo elegido
+  });
+
   // Un renglón por respuesta. Lo que quedó en blanco no sale.
   const mensaje = () => {
     const respuestas = [...new FormData(formulario)].map(([campo, valor]) => [formulario.querySelector(`[name="${campo}"]`).dataset.rotulo, valor.trim()]);

@@ -19,18 +19,23 @@ ${plazo(r)}<p>${r.descripcion}</p></li>`;
 const c = t.cuentanos, k = c.campos;
 const pista = (id) => (k[id].pista ? `<span class="campo__pista" id="${id}-pista">${k[id].pista}</span>` : '');
 const datos = (id) => `id="${id}" name="${id}" data-rotulo="${esc(k[id].nombre)}"${k[id].pista ? ` aria-describedby="${id}-pista"` : ''}`;
-const campo = (id, control, clase = '') => `<div class="campo${clase}"><label for="${id}">${k[id].nombre}</label>${pista(id)}${control}</div>`;
+const campo = (id, control) => `<div class="campo"><label for="${id}">${k[id].nombre}</label>${pista(id)}${control}</div>`;
+// Una respuesta entre varias. Con «Otra» sale una casilla para escribir cuál; si no, no cuenta.
+const elegir = (id, ayuda = '') => {
+  const { nombre, opciones, otra, cual } = k[id], rotulo = `data-rotulo="${esc(nombre)}"`;
+  const opcion = (texto, datos) => `<label><input type="radio" name="${id}" ${datos} ${rotulo} required><span>${texto}</span></label>`;
+  return `<fieldset class="campo"><legend>${nombre}</legend><div class="opciones">${opciones.map((o) => opcion(o, `value="${esc(o)}"`)).join('')}${opcion(otra, `value="" data-otra="${id}-otra"`)}</div>
+    <div class="campo" hidden><label for="${id}-otra">${cual}</label><input id="${id}-otra" name="${id}-otra" type="text" ${rotulo}${ayuda} required disabled></div></fieldset>`;
+};
 
 const formulario = () => `<form class="formulario" data-formulario="${esc(JSON.stringify({ correo: contacto.correo, asunto: contacto.asunto, saludo: c.saludo }))}" hidden>
-    ${campo('nombre', `<input ${datos('nombre')} type="text" autocomplete="name" required>`, ' campo--ancho')}
-    ${campo('universidad', `<input ${datos('universidad')} type="text" list="universidades" autocomplete="organization" required><datalist id="universidades">${k.universidad.opciones.map((o) => `<option value="${esc(o)}"></option>`).join('')}</datalist>`, ' campo--ancho')}
-    ${campo('carrera', `<input ${datos('carrera')} type="text" required>`)}
-    ${campo('indice', `<input ${datos('indice')} type="text" inputmode="decimal">`)}
-    <fieldset class="campo campo--ancho"><legend>${k.ingles.nombre}</legend><div class="opciones">${k.ingles.opciones.map((o, i) => `<label><input type="radio" name="ingles" value="${esc(o)}" data-rotulo="${esc(k.ingles.nombre)}"${i ? '' : ' required'}><span>${o}</span></label>`).join('')}</div></fieldset>
-    ${campo('interes', `<textarea ${datos('interes')} rows="4" required></textarea>`, ' campo--ancho')}
-    <p class="campo--ancho">${c.curriculum}</p>
-    <p class="botones campo--ancho"><button class="boton boton--lleno" type="submit">${c.enviar.correo}</button></p>
-    <p class="formulario__listo campo--ancho" role="status" data-listo hidden>${c.listo} ${esc(contacto.correo)}. <button class="mando__boton" type="button" data-copiar data-copiado="${c.copiado}">${c.enviar.copiar}</button></p>
+    ${campo('nombre', `<input ${datos('nombre')} type="text" autocomplete="name" required>`)}
+    ${elegir('universidad', ' autocomplete="organization"')}
+    ${elegir('carrera')}
+    ${campo('interes', `<textarea ${datos('interes')} rows="4" required></textarea>`)}
+    <p>${c.curriculum}</p>
+    <p class="botones"><button class="boton boton--lleno" type="submit">${c.enviar.correo}</button></p>
+    <p class="formulario__listo" role="status" data-listo hidden>${c.listo} ${esc(contacto.correo)}. <button class="mando__boton" type="button" data-copiar data-copiado="${c.copiado}">${c.enviar.copiar}</button></p>
   </form>`;
 
 export function render(ctx) {

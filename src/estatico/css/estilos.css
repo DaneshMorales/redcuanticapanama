@@ -417,7 +417,7 @@ figure { margin: 0; }
 .cierre .botones { margin: 0; }
 
 /* El formulario para contarnos de ti. La letra no baja de 16 px: si no, el iPhone acerca la página al escribir. */
-.formulario { display: grid; gap: 1.35rem 1.6rem; max-width: var(--columna); margin-top: 1.6rem; }
+.formulario { display: grid; gap: 1.35rem; max-width: var(--columna); margin-top: 1.6rem; }
 .formulario p { margin-bottom: 0; }
 .campo { display: flex; flex-direction: column; min-width: 0; margin: 0; padding: 0; border: 0; font: 400 1.15rem/1.35 var(--sans); }
 .campo > label, .campo legend { padding: 0; font-weight: 700; }
@@ -427,6 +427,7 @@ figure { margin: 0; }
 .campo > label + input, .campo > label + textarea, .campo__pista + input, .campo__pista + textarea, .opciones { margin-top: .35rem; }
 .campo textarea { resize: vertical; }
 .opciones { display: flex; flex-wrap: wrap; gap: .5rem; }
+.opciones + .campo { margin-top: .8rem; }
 .opciones label { position: relative; cursor: pointer; }
 .opciones input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .opciones span { display: block; padding: .55rem 1.1rem; border: 1.5px solid #7c8596; border-radius: 4px; }
@@ -435,7 +436,6 @@ figure { margin: 0; }
 .opciones :focus-visible + span { outline: 3px solid var(--rojo); outline-offset: 3px; }
 .formulario .botones { margin-top: 0; }
 .formulario__listo { font: 400 1.15rem/1.6 var(--sans); }
-@media (min-width: 40rem) { .formulario { grid-template-columns: 1fr 1fr; } .campo--ancho { grid-column: 1 / -1; } }
 
 /* Movimiento. Los textos y las listas suben un poco al aparecer; los títulos grandes (h1, h2 y los de
    .razon) se quedan quietos. La cabeza de cada página lo hace al cargar, sin JavaScript; el resto, al bajar (js/aparecer.js
